@@ -2471,15 +2471,15 @@ function buildCards() {
     box.append(b);
   });
   const r = el('button', 'card'); r.type = 'button'; r.id = 'card-rally';
-  r.innerHTML = '<span class="ico skill" style="--c:#b58cff"></span><span class="nm">集結令</span><span class="cost num"><span class="c">免費</span><span class="key">Q</span></span><i class="cdv"></i>';
+  r.innerHTML = '<img class="ico-img" src="UNIT/rally.webp" alt="" draggable="false"><span class="nm">集結令</span><span class="cost num"><span class="c">免費</span><span class="key">Q</span></span><i class="cdv"></i>';
   r.onclick = () => { sel = { type: 'rally' }; };
   box.append(r);
   const sl = el('button', 'card'); sl.type = 'button'; sl.id = 'card-seal'; // 魔力封印（暫定數值見 sim.js 的 SEAL）
-  sl.innerHTML = '<span class="ico skill" style="--c:#c58cff"></span><span class="nm">魔力封印</span><span class="cost num"><span class="c">' + (game.sealUnlocked ? '剩 1 次' : '第一關後') + '</span><span class="key">E</span></span><i class="cdv"></i>';
+  sl.innerHTML = '<img class="ico-img" src="UNIT/seal.webp" alt="" draggable="false"><span class="nm">魔力封印</span><span class="cost num"><span class="c">' + (game.sealUnlocked ? '剩 1 次' : '第一關後') + '</span><span class="key">E</span></span><i class="cdv"></i>';
   sl.onclick = () => armSeal();
   box.append(sl);
   const t = el('button', 'card'); t.type = 'button'; t.id = 'card-tech';
-  t.innerHTML = '<span class="ico elite" style="--c:#e6c15a"></span><span class="nm">科技樹</span><span class="cost num"><span class="c" id="tech-badge"></span><span class="key">T</span></span>';
+  t.innerHTML = '<img class="ico-img" src="UNIT/tech.webp" alt="" draggable="false"><span class="nm">科技樹</span><span class="cost num"><span class="c" id="tech-badge"></span><span class="key">T</span></span>';
   t.onclick = () => openTech();
   box.append(t);
 }
