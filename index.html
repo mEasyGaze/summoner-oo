@@ -1671,7 +1671,7 @@ class Game {
 const GameAudio = (() => {
   'use strict';
   const BGM_DIR = 'BGM/', SE_DIR = 'SE/', EXT = '.ogg';
-  const BGM_NAMES = ['title', 'castle', 'battle', 'boss', 'prologue', 'story', 'sad'];
+  const BGM_NAMES = ['title', 'castle', 'battle', 'boss', 'prologue', 'story', 'sad', 'prebattle', 'ambush'];
   const BGM_VOL = 0.6, SE_VOL = 0.9, FADE_MS = 800, TICK_MS = 40, SE_TOTAL_MAX = 24;
   const LS_KEY = 'rs_audio_muted', VOL_KEY = 'rs_audio_vol';
   const vols = { master: 1, bgm: 1, se: 1, hse: 1 }; // 設定頁的音量倍率（0–1）
@@ -1687,7 +1687,8 @@ const GameAudio = (() => {
     hurt:    { f: ['creature_hurt_01', 'creature_hurt_02'], vol: 0.7, max: 3, unitGap: 400 }, // 生物受傷（限流）
     die:     { f: ['creature_die_01'] },                                      // 生物死亡
     roar:    { f: ['creature_roar_02', 'creature_roar_03'], max: 2 },         // 魔物吼叫
-    thunder: { f: ['thunder','thunder-awake'], max: 1 },                                      // 雷擊（整支播完才能再播）
+    thunder: { f: ['thunder','thunder-awake'], max: 1 },
+    kick: { f: ['kick'] }, paper: { f: ['paper'] }, door: { f: ['door'] },                                      // 雷擊（整支播完才能再播）
     gong:    { f: ['gong_01'] },                                              // 集結令、結算提示
     glass:   { f: ['glass_04'] },                                             // 冰霜、封印碎裂
     chain:   { f: ['chain_03'] },                                             // 鎖鏈、捆綁、監獄
@@ -1877,6 +1878,9 @@ const ART = { map: 'BG/map_bg.webp', landmark: { castle: 'MAP/demon_castle.webp'
   LiNa_02_Normal: 'PORTRAIT/LiNa_02_Normal.webp', LiNa_02_Shy: 'PORTRAIT/LiNa_02_Shy.webp',
   Eleanor_01_Normal: 'PORTRAIT/Eleanor_01_Normal.webp', Eleanor_01_Angry: 'PORTRAIT/Eleanor_01_Angry.webp', Eleanor_01_Mock: 'PORTRAIT/Eleanor_01_Mock.webp',
   Eleanor_01_Confidence: 'PORTRAIT/Eleanor_01_Confidence.webp', Eleanor_01_Shake: 'PORTRAIT/Eleanor_01_Shake.webp',
+  Eleanor_young_Normal: 'PORTRAIT/Eleanor_young_Normal.webp', Eleanor_young_Angry: 'PORTRAIT/Eleanor_young_Angry.webp', Eleanor_young_Mock: 'PORTRAIT/Eleanor_young_Mock.webp',
+  Eleanor_young_Confidence: 'PORTRAIT/Eleanor_young_Confidence.webp', Eleanor_young_Shake: 'PORTRAIT/Eleanor_young_Shake.webp', Eleanor_young_Say: 'PORTRAIT/Eleanor_young_Say.webp',
+  Eleanor_01_VeryAngry: 'PORTRAIT/Eleanor_01_VeryAngry.webp',
   NPC_Male: 'PORTRAIT/NPC_Male.webp', NPC_Female: 'PORTRAIT/NPC_Female.webp' }, unit: {}, perk: {} };
 function applyArt(e, key, url) { e.style.setProperty('--' + key + 'img', url ? 'url("' + String(url).replace(/["\\]/g, '') + '")' : 'none'); }
 /* 監獄名冊：level＝打贏該關即抓捕（同一個 id 只會進名冊一次）；name:null＝尚未登場，永遠顯示 ？？？ */
@@ -3071,7 +3075,7 @@ const CHARS = {
   CH_ADV_03B: { name: '斥候' },
   CH_ADV_04A: { name: '戰士冒險者' },
   CH_ADV_04B: { name: '遊俠冒險者' },
-  CH_HERO_01: { name: '艾蕾諾' },
+  CH_HERO_01: { name: '艾蕾諾' }, CH_HERO_YOUNG: { name: '艾蕾諾（年輕）' },
   CH_NPC_01: { name: "魔兵Ａ" },
   CH_NPC_02: { name: "銀甲冒險者" },
   CH_NPC_03: { name: "冒險者Ａ" },
@@ -3101,7 +3105,7 @@ const EVENTS = {
     "who": "",
     "bg": "BG/capital.webp",
     "bgm": "prologue",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3112,7 +3116,7 @@ const EVENTS = {
     "who": "",
     "bg": "BG/capital_plaza.webp",
     "bgm": "prologue",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3123,7 +3127,7 @@ const EVENTS = {
     "bgm": "prologue",
     "se": "metal",
     "pic": "NPC_Male",
-    "skipTo": "end",
+    "skipTo": 35,
     "pos": "C"
    },
    {
@@ -3133,7 +3137,7 @@ const EVENTS = {
     "who": "",
     "bg": "BG/battlefield.webp",
     "bgm": "prologue",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3145,7 +3149,7 @@ const EVENTS = {
     "se": "thunder",
     "fx": "lightning",
     "shake": "small",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3157,7 +3161,7 @@ const EVENTS = {
     "se": "fire",
     "fx": "greatsword",
     "shake": "big",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3169,7 +3173,7 @@ const EVENTS = {
     "se": "glass",
     "fx": "arrows",
     "shake": "small",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3181,7 +3185,7 @@ const EVENTS = {
     "se": "air",
     "fx": "slash",
     "shake": "small",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3193,7 +3197,7 @@ const EVENTS = {
     "bgm": "prologue",
     "se": "spell",
     "fx": "holy",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3204,7 +3208,7 @@ const EVENTS = {
     "who": "",
     "bg": "BG/battlefield.webp",
     "bgm": "prologue",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3213,7 +3217,7 @@ const EVENTS = {
     "who": "",
     "bg": "BG/battlefield.webp",
     "bgm": "prologue",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3222,7 +3226,7 @@ const EVENTS = {
     "who": "",
     "bg": "BG/battlefield.webp",
     "bgm": "prologue",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3232,7 +3236,7 @@ const EVENTS = {
     "bg": "BG/guild.webp",
     "bgm": "prologue",
     "pic": "NPC_Male",
-    "skipTo": "end",
+    "skipTo": 35,
     "pos": "C"
    },
    {
@@ -3242,7 +3246,7 @@ const EVENTS = {
     "who": "",
     "bg": "BG/guild.webp",
     "bgm": "prologue",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3252,7 +3256,7 @@ const EVENTS = {
     "bg": "BG/guild.webp",
     "bgm": "prologue",
     "pic": "NPC_Male",
-    "skipTo": "end",
+    "skipTo": 35,
     "pos": "C"
    },
    {
@@ -3262,7 +3266,7 @@ const EVENTS = {
     "who": "CH_SUMMONER",
     "bg": "BG/guild.webp",
     "bgm": "prologue",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3272,7 +3276,7 @@ const EVENTS = {
     "bg": "BG/guild.webp",
     "bgm": "prologue",
     "pic": "NPC_Male",
-    "skipTo": "end",
+    "skipTo": 35,
     "pos": "C"
    },
    {
@@ -3282,7 +3286,7 @@ const EVENTS = {
     "who": "",
     "bg": "BG/guild.webp",
     "bgm": "prologue",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3292,7 +3296,7 @@ const EVENTS = {
     "who": "CH_SUMMONER",
     "bg": "BG/guild.webp",
     "bgm": "prologue",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3303,7 +3307,7 @@ const EVENTS = {
     "bg": "BG/guild.webp",
     "bgm": "prologue",
     "pic": "NPC_Male",
-    "skipTo": "end",
+    "skipTo": 35,
     "pos": "C"
    },
    {
@@ -3315,7 +3319,7 @@ const EVENTS = {
     "bg": "BG/guild.webp",
     "bgm": "prologue",
     "shake": "small",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3326,7 +3330,7 @@ const EVENTS = {
     "who": "",
     "bg": "BG/guild.webp",
     "bgm": "prologue",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3335,7 +3339,7 @@ const EVENTS = {
     "who": "",
     "bg": "BG/guild.webp",
     "bgm": "prologue",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3344,8 +3348,8 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "prologue",
-    "skipTo": "end"
+    "bgm": "none",
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3353,8 +3357,8 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "prologue",
-    "skipTo": "end"
+    "bgm": "sad",
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3362,9 +3366,9 @@ const EVENTS = {
     ],
     "who": "CH_HERO_01",
     "bg": "BG/forest.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "pic": "Eleanor_01_Normal",
-    "skipTo": "end",
+    "skipTo": 35,
     "pos": "C"
    },
    {
@@ -3373,8 +3377,8 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "prologue",
-    "skipTo": "end"
+    "bgm": "sad",
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3382,8 +3386,8 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/forest.webp",
-    "bgm": "prologue",
-    "skipTo": "end"
+    "bgm": "sad",
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3391,9 +3395,9 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "se": "thunder",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3401,9 +3405,9 @@ const EVENTS = {
     ],
     "who": "CH_HERO_01",
     "bg": "BG/forest.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "pic": "Eleanor_01_Normal",
-    "skipTo": "end",
+    "skipTo": 35,
     "pos": "C"
    },
    {
@@ -3412,8 +3416,8 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/forest.webp",
-    "bgm": "prologue",
-    "skipTo": "end"
+    "bgm": "sad",
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3422,9 +3426,9 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "se": "roar",
-    "skipTo": "end"
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3432,9 +3436,9 @@ const EVENTS = {
     ],
     "who": "CH_HERO_01",
     "bg": "BG/forest.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "pic": "Eleanor_01_Mock",
-    "skipTo": "end",
+    "skipTo": 35,
     "pos": "C",
     "zoom": true
    },
@@ -3444,9 +3448,9 @@ const EVENTS = {
     ],
     "who": "CH_HERO_01",
     "bg": "BG/forest.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "pic": "Eleanor_01_Normal",
-    "skipTo": "end",
+    "skipTo": 35,
     "pos": "C"
    },
    {
@@ -3457,8 +3461,8 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "prologue",
-    "skipTo": "end"
+    "bgm": "sad",
+    "skipTo": 35
    },
    {
     "lines": [
@@ -3467,7 +3471,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3476,7 +3480,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3486,7 +3490,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3496,7 +3500,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3505,7 +3509,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3514,7 +3518,7 @@ const EVENTS = {
     ],
     "who": "CH_NPC_03",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "pic": "NPC_Male",
     "skipTo": "end",
     "pos": "L"
@@ -3525,7 +3529,7 @@ const EVENTS = {
     ],
     "who": "CH_NPC_04",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "pic": "NPC_Male",
     "skipTo": "end",
     "pos": "C"
@@ -3536,7 +3540,7 @@ const EVENTS = {
     ],
     "who": "CH_NPC_05",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "pic": "NPC_Female",
     "skipTo": "end",
     "pos": "R"
@@ -3547,7 +3551,7 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3556,7 +3560,7 @@ const EVENTS = {
     ],
     "who": "CH_NPC_05",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "pic": "NPC_Female",
     "skipTo": "end",
     "pos": "R"
@@ -3567,7 +3571,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3577,7 +3581,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3588,7 +3592,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/capital_plaza.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3597,7 +3601,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/capital_plaza.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3606,7 +3610,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3615,7 +3619,8 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
+    "se": "paper",
     "skipTo": "end"
    },
    {
@@ -3624,7 +3629,8 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
+    "se": "door",
     "skipTo": "end"
    },
    {
@@ -3633,7 +3639,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/guild.webp",
-    "bgm": "prologue",
+    "bgm": "sad",
     "skipTo": "end"
    }
   ],
@@ -3652,7 +3658,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3662,7 +3668,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3671,7 +3677,7 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3680,7 +3686,7 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3689,7 +3695,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -3699,7 +3705,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -3708,7 +3714,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -3717,7 +3723,7 @@ const EVENTS = {
     ],
     "who": "CH_NPC_06",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "pic": "NPC_Male",
     "skipTo": "end",
     "pos": "C"
@@ -3728,7 +3734,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -3738,7 +3744,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -3748,7 +3754,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -3757,7 +3763,7 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -3766,7 +3772,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    }
   ],
@@ -4441,7 +4447,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -4451,7 +4457,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -4460,7 +4466,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "none",
     "skipTo": "end"
    },
    {
@@ -4469,7 +4475,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prologue",
     "skipTo": "end"
    },
    {
@@ -4478,7 +4484,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prologue",
     "skipTo": "end"
    },
    {
@@ -4487,7 +4493,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prologue",
     "se": "summon",
     "skipTo": "end"
    },
@@ -4497,7 +4503,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prologue",
     "skipTo": "end"
    },
    {
@@ -4506,7 +4512,7 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prologue",
     "skipTo": "end"
    }
   ],
@@ -4621,7 +4627,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/castle_hall.webp",
-    "bgm": "story",
+    "bgm": "none",
     "skipTo": "end"
    },
    {
@@ -4630,7 +4636,7 @@ const EVENTS = {
     ],
     "who": "CH_NPC_10",
     "bg": "BG/castle_hall.webp",
-    "bgm": "story",
+    "bgm": "battle",
     "pic": "NPC_Male",
     "skipTo": "end",
     "pos": "C"
@@ -4643,7 +4649,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/castle_hall.webp",
-    "bgm": "story",
+    "bgm": "battle",
     "skipTo": "end"
    },
    {
@@ -4652,7 +4658,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/castle_hall.webp",
-    "bgm": "story",
+    "bgm": "battle",
     "skipTo": "end"
    },
    {
@@ -4661,7 +4667,7 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/castle_hall.webp",
-    "bgm": "story",
+    "bgm": "battle",
     "skipTo": "end"
    },
    {
@@ -4670,7 +4676,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/castle_hall.webp",
-    "bgm": "story",
+    "bgm": "battle",
     "skipTo": "end"
    },
    {
@@ -4679,7 +4685,7 @@ const EVENTS = {
     ],
     "who": "CH_NPC_09",
     "bg": "BG/castle_hall.webp",
-    "bgm": "story",
+    "bgm": "battle",
     "pic": "NPC_Male",
     "skipTo": "end",
     "pos": "R"
@@ -4691,7 +4697,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "battle",
     "skipTo": "end"
    },
    {
@@ -4700,7 +4706,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prebattle",
     "skipTo": "end"
    },
    {
@@ -4709,7 +4715,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prebattle",
     "skipTo": "end"
    },
    {
@@ -4718,7 +4724,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prebattle",
     "skipTo": "end"
    }
   ],
@@ -4813,7 +4819,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/castle_hall.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -4822,7 +4828,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/castle_hall.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -4831,7 +4837,7 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/castle_hall.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -4841,7 +4847,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -4850,7 +4856,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -4859,7 +4865,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -4869,7 +4875,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "se": "summon",
     "skipTo": "end"
    }
@@ -4956,7 +4962,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/castle_hall.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -4965,7 +4971,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/castle_hall.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -4974,7 +4980,7 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/castle_hall.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -4983,7 +4989,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -4992,7 +4998,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -5001,7 +5007,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    }
   ],
@@ -5082,20 +5088,12 @@ const EVENTS = {
   "paragraphs": [
    {
     "lines": [
-     "第五關●第一幕"
-    ],
-    "who": "",
-    "bgm": "story",
-    "skipTo": "end"
-   },
-   {
-    "lines": [
      "北境森林深處，一處被巨岩和密林包圍的窪地。",
      "陽光從樹冠的縫隙灑下來，照在潮濕的苔蘚上，空氣裡有腐葉和泥土的味道。"
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -5104,7 +5102,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -5113,7 +5111,7 @@ const EVENTS = {
     ],
     "who": "CH_LINA",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "pic": "LiNa_01_Normal",
     "skipTo": "end",
     "pos": "L"
@@ -5124,7 +5122,7 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -5133,7 +5131,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -5143,7 +5141,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -5152,7 +5150,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -5161,7 +5159,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "se": "thunder",
     "skipTo": "end"
    },
@@ -5171,7 +5169,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -5180,7 +5178,7 @@ const EVENTS = {
     ],
     "who": "CH_HERO_01",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "pic": "Eleanor_01_Normal",
     "skipTo": "end",
     "pos": "R"
@@ -5191,7 +5189,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "skipTo": "end"
    },
    {
@@ -5200,7 +5198,7 @@ const EVENTS = {
     ],
     "who": "CH_HERO_01",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "pic": "Eleanor_01_Confidence",
     "skipTo": "end",
     "pos": "R"
@@ -5211,7 +5209,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "ambush",
     "se": "thunder",
     "skipTo": "end"
    },
@@ -5221,7 +5219,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prebattle",
     "skipTo": "end"
    },
    {
@@ -5230,7 +5228,7 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prebattle",
     "skipTo": "end"
    },
    {
@@ -5239,7 +5237,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prebattle",
     "skipTo": "end"
    },
    {
@@ -5248,7 +5246,7 @@ const EVENTS = {
     ],
     "who": "CH_HERO_01",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prebattle",
     "pic": "Eleanor_01_Normal",
     "skipTo": "end",
     "pos": "R"
@@ -5259,7 +5257,7 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prebattle",
     "skipTo": "end"
    },
    {
@@ -5268,7 +5266,7 @@ const EVENTS = {
     ],
     "who": "CH_HERO_01",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prebattle",
     "pic": "Eleanor_01_Normal",
     "skipTo": "end",
     "pos": "R"
@@ -5279,7 +5277,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prebattle",
     "skipTo": "end"
    },
    {
@@ -5288,7 +5286,7 @@ const EVENTS = {
     ],
     "who": "CH_HERO_01",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prebattle",
     "pic": "Eleanor_01_Mock",
     "skipTo": "end",
     "pos": "R"
@@ -5299,7 +5297,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prebattle",
     "skipTo": "end"
    },
    {
@@ -5308,7 +5306,7 @@ const EVENTS = {
     ],
     "who": "CH_HERO_01",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prebattle",
     "pic": "Eleanor_01_Normal",
     "skipTo": "end",
     "pos": "R"
@@ -5319,7 +5317,7 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "prebattle",
     "skipTo": "end"
    }
   ],
@@ -5405,7 +5403,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/guild.webp",
-    "bgm": "sad",
+    "bgm": "none",
     "skipTo": "end"
    },
    {
@@ -5413,7 +5411,7 @@ const EVENTS = {
      "史萊姆從法陣裡蠕動著爬出來，灰色的、拳頭大小的、看起來沒什麼特別的。"
     ],
     "who": "",
-    "bg": "BG/guild.webp",
+    "bg": "BG/guild_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5422,7 +5420,7 @@ const EVENTS = {
      "「召喚流，有潛力。」"
     ],
     "who": "CH_NPC_11",
-    "bg": "BG/guild.webp",
+    "bg": "BG/guild_memory.webp",
     "bgm": "sad",
     "pic": "NPC_Male",
     "skipTo": "end",
@@ -5434,7 +5432,7 @@ const EVENTS = {
      "史萊姆是起點，但誰知道以後能召喚出什麼？"
     ],
     "who": "",
-    "bg": "BG/guild.webp",
+    "bg": "BG/guild_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5444,7 +5442,7 @@ const EVENTS = {
      "她還不是雷之英雄，只是一個金髮的、眼睛很亮的少女，雷系魔法天賦出眾，但還沒有人叫她「英雄」。"
     ],
     "who": "",
-    "bg": "BG/guild.webp",
+    "bg": "BG/guild_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5452,10 +5450,11 @@ const EVENTS = {
     "lines": [
      "「喂，你就是那個召喚流的新人？」"
     ],
-    "who": "CH_HERO_01",
-    "bg": "BG/guild.webp",
+    "who": "CH_HERO_YOUNG",
+    "bg": "BG/guild_memory.webp",
     "bgm": "sad",
-    "pic": "Eleanor_01_Normal",
+    "pic": "Eleanor_young_Normal",
+    "cast": {"L": null},
     "skipTo": "end",
     "pos": "R"
    },
@@ -5464,7 +5463,7 @@ const EVENTS = {
      "「……是，妳是？」"
     ],
     "who": "CH_SUMMONER",
-    "bg": "BG/guild.webp",
+    "bg": "BG/guild_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5472,10 +5471,10 @@ const EVENTS = {
     "lines": [
      "「艾蕾諾！我看了你的評鑑，還不錯嘛！要不要跟我組隊？」"
     ],
-    "who": "CH_HERO_01",
-    "bg": "BG/guild.webp",
+    "who": "CH_HERO_YOUNG",
+    "bg": "BG/guild_memory.webp",
     "bgm": "sad",
-    "pic": "Eleanor_01_Normal",
+    "pic": "Eleanor_young_Normal",
     "skipTo": "end",
     "pos": "R"
    },
@@ -5484,7 +5483,7 @@ const EVENTS = {
      "「組隊？」"
     ],
     "who": "CH_SUMMONER",
-    "bg": "BG/guild.webp",
+    "bg": "BG/guild_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5492,10 +5491,10 @@ const EVENTS = {
     "lines": [
      "「對啊，你的召喚物可以幫我牽制敵人，我的雷電可以主攻，聽起來很合理吧？」"
     ],
-    "who": "CH_HERO_01",
-    "bg": "BG/guild.webp",
+    "who": "CH_HERO_YOUNG",
+    "bg": "BG/guild_memory.webp",
     "bgm": "sad",
-    "pic": "Eleanor_01_Confidence",
+    "pic": "Eleanor_young_Confidence",
     "skipTo": "end",
     "pos": "R"
    },
@@ -5504,7 +5503,7 @@ const EVENTS = {
      "她說得理所當然，笑容裡帶著自信。"
     ],
     "who": "",
-    "bg": "BG/guild.webp",
+    "bg": "BG/guild_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5515,7 +5514,7 @@ const EVENTS = {
      "她會在我召喚物的掩護下吟唱落雷，一擊解決掉中型魔獸。"
     ],
     "who": "",
-    "bg": "BG/guild.webp",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5523,10 +5522,10 @@ const EVENTS = {
     "lines": [
      "「看到了嗎？這就是雷系魔法的力量！」"
     ],
-    "who": "CH_HERO_01",
-    "bg": "BG/guild.webp",
+    "who": "CH_HERO_YOUNG",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
-    "pic": "Eleanor_01_Confidence",
+    "pic": "Eleanor_young_Confidence",
     "skipTo": "end",
     "pos": "R"
    },
@@ -5535,7 +5534,7 @@ const EVENTS = {
      "她興奮地收起長槍，完全沒有注意到，剛才替她擋住魔獸攻擊的史萊姆已經被撕成兩半。"
     ],
     "who": "",
-    "bg": "BG/guild.webp",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5544,7 +5543,7 @@ const EVENTS = {
      "「剛才那隻史萊姆……」"
     ],
     "who": "CH_SUMMONER",
-    "bg": "BG/guild.webp",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5552,10 +5551,10 @@ const EVENTS = {
     "lines": [
      "「啊？那種東西不是可以再召喚嗎？」"
     ],
-    "who": "CH_HERO_01",
-    "bg": "BG/guild.webp",
+    "who": "CH_HERO_YOUNG",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
-    "pic": "Eleanor_01_Mock",
+    "pic": "Eleanor_young_Mock",
     "skipTo": "end",
     "pos": "R"
    },
@@ -5563,10 +5562,10 @@ const EVENTS = {
     "lines": [
      "「反正只是史萊姆，死了就死了吧。」"
     ],
-    "who": "CH_HERO_01",
-    "bg": "BG/guild.webp",
+    "who": "CH_HERO_YOUNG",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
-    "pic": "Eleanor_01_Mock",
+    "pic": "Eleanor_young_Mock",
     "skipTo": "end",
     "pos": "R"
    },
@@ -5577,7 +5576,7 @@ const EVENTS = {
      "而我的召喚物——還是史萊姆和哥布林。"
     ],
     "who": "",
-    "bg": "BG/guild.webp",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5586,7 +5585,7 @@ const EVENTS = {
      "艾蕾諾開始皺眉，一開始是嘆氣，到後來是明顯的不耐煩。"
     ],
     "who": "",
-    "bg": "BG/guild.webp",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5594,10 +5593,10 @@ const EVENTS = {
     "lines": [
      "「你的技能到底什麼時候能升級？」"
     ],
-    "who": "CH_HERO_01",
-    "bg": "BG/guild.webp",
+    "who": "CH_HERO_YOUNG",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
-    "pic": "Eleanor_01_Angry",
+    "pic": "Eleanor_young_Angry",
     "skipTo": "end",
     "pos": "R"
    },
@@ -5606,7 +5605,7 @@ const EVENTS = {
      "我無話可說，幾個月來一直沒有變化。"
     ],
     "who": "",
-    "bg": "BG/guild.webp",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5614,10 +5613,10 @@ const EVENTS = {
     "lines": [
      "「算了，反正那群垃圾本來就只是探路用的。」"
     ],
-    "who": "CH_HERO_01",
-    "bg": "BG/guild.webp",
+    "who": "CH_HERO_YOUNG",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
-    "pic": "Eleanor_01_Confidence",
+    "pic": "Eleanor_young_Confidence",
     "skipTo": "end",
     "pos": "R"
    },
@@ -5626,7 +5625,7 @@ const EVENTS = {
      "從那天開始，她罵我的次數越來越頻繁，即便我替她擋了致命傷，她仍對我非打即罵。"
     ],
     "who": "",
-    "bg": "BG/guild.webp",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5636,7 +5635,7 @@ const EVENTS = {
      "而我的召喚物沒有扛住魔物的攻擊，全滅了，魔物們開始在我身上撕咬。"
     ],
     "who": "",
-    "bg": "BG/guild.webp",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5645,7 +5644,7 @@ const EVENTS = {
      "艾蕾諾帶著隊員從後面突襲魔物，等清除魔物後的第一句話是——"
     ],
     "who": "",
-    "bg": "BG/guild.webp",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5653,10 +5652,10 @@ const EVENTS = {
     "lines": [
      "「廢物，連這麼點魔物都擋不住。」"
     ],
-    "who": "CH_HERO_01",
-    "bg": "BG/guild.webp",
+    "who": "CH_HERO_YOUNG",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
-    "pic": "Eleanor_01_Angry",
+    "pic": "Eleanor_young_Angry",
     "skipTo": "end",
     "pos": "R"
    },
@@ -5665,8 +5664,9 @@ const EVENTS = {
      "憤怒的踹了我兩腳。"
     ],
     "who": "",
-    "bg": "BG/guild.webp",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
+    "se": "kick",
     "skipTo": "end"
    },
    {
@@ -5674,7 +5674,7 @@ const EVENTS = {
      "「是魔物太多了……」"
     ],
     "who": "CH_SUMMONER",
-    "bg": "BG/guild.webp",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
     "skipTo": "end"
    },
@@ -5683,8 +5683,9 @@ const EVENTS = {
      "我的話只說到一半，一發雷電技能直接劈在我身上。"
     ],
     "who": "",
-    "bg": "BG/guild.webp",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
+    "se": "thunder",
     "skipTo": "end"
    },
    {
@@ -5692,22 +5693,30 @@ const EVENTS = {
      "她的腳踩在我的腦袋上，說的話是——"
     ],
     "who": "",
-    "bg": "BG/guild.webp",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
-    "se": "thunder",
     "skipTo": "end"
    },
    {
     "lines": [
      "「你可以滾了，這個隊伍不需要你。」"
     ],
-    "who": "CH_HERO_01",
-    "bg": "BG/guild.webp",
+    "who": "CH_HERO_YOUNG",
+    "bg": "BG/forest_memory.webp",
     "bgm": "sad",
-    "pic": "Eleanor_01_Normal",
+    "pic": "Eleanor_young_Normal",
     "skipTo": "end",
     "pos": "R",
     "zoom": true
+   },
+   {
+    "lines": [
+     "回到現在，看著眼前的艾蕾諾。"
+    ],
+    "who": "",
+    "bg": "BG/forest.webp",
+    "bgm": "sad",
+    "skipTo": "end"
    },
    {
     "lines": [
@@ -5715,7 +5724,7 @@ const EVENTS = {
     ],
     "who": "",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -5724,7 +5733,7 @@ const EVENTS = {
     ],
     "who": "CH_HERO_01",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "sad",
     "pic": "Eleanor_01_Angry",
     "skipTo": "end",
     "pos": "C"
@@ -5735,7 +5744,7 @@ const EVENTS = {
     ],
     "who": "CH_SUMMONER",
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "sad",
     "skipTo": "end"
    },
    {
@@ -5744,8 +5753,8 @@ const EVENTS = {
     ],
     "who": "CH_HERO_01",
     "bg": "BG/forest.webp",
-    "bgm": "story",
-    "pic": "Eleanor_01_Normal",
+    "bgm": "sad",
+    "pic": "Eleanor_01_Shake",
     "skipTo": "end",
     "pos": "C"
    },
@@ -5756,8 +5765,9 @@ const EVENTS = {
      "她還是不承認自己的錯誤。"
     ],
     "who": "",
+    "cast": {"C": "CH_HERO_01:Eleanor_01_VeryAngry"},
     "bg": "BG/forest.webp",
-    "bgm": "story",
+    "bgm": "sad",
     "skipTo": "end"
    }
   ],
@@ -5776,7 +5786,7 @@ const EVENTS = {
         "只是抬手，示意周圍的魔物靠近。"
        ],
        "who": "",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": "end"
       },
       {
@@ -5784,7 +5794,7 @@ const EVENTS = {
         "「你幹什麼……！放開！你這下賤的召喚師！！」"
        ],
        "who": "CH_HERO_01",
-       "bgm": "story",
+       "bgm": "sad",
        "pic": "Eleanor_01_Normal",
        "skipTo": "end",
        "pos": "C"
@@ -5794,7 +5804,7 @@ const EVENTS = {
         "她用力掙扎，金橙色的眼睛裡全是怒火，雷光在指尖閃了兩下，卻被牛頭怪更用力地壓了回去。"
        ],
        "who": "",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": "end"
       },
       {
@@ -5802,7 +5812,7 @@ const EVENTS = {
         "「你以為這樣就能報復我？！用這些噁心的魔物？！你還是一樣噁心！！」"
        ],
        "who": "CH_HERO_01",
-       "bgm": "story",
+       "bgm": "sad",
        "pic": "Eleanor_01_Normal",
        "skipTo": "end",
        "pos": "C"
@@ -5812,7 +5822,7 @@ const EVENTS = {
         "我蹲下來，看著她的臉。"
        ],
        "who": "",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": "end"
       },
       {
@@ -5820,7 +5830,7 @@ const EVENTS = {
         "「妳以前踩在我頭上的時候，有想過會有這一天嗎？」"
        ],
        "who": "CH_SUMMONER",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": "end"
       },
       {
@@ -5829,7 +5839,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/forest.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "fx": "magic",
        "cg": null,
        "cast": {
@@ -5845,7 +5855,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/forest.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": "end"
       }
      ],
@@ -5864,7 +5874,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/forest.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 8
       },
       {
@@ -5873,7 +5883,7 @@ const EVENTS = {
        ],
        "who": "CH_SUMMONER",
        "bg": "BG/forest.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 8
       },
       {
@@ -5882,7 +5892,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/forest.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "se": "chain",
        "skipTo": 8
       },
@@ -5892,7 +5902,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/forest.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 8
       },
       {
@@ -5901,7 +5911,7 @@ const EVENTS = {
        ],
        "who": "CH_HERO_01",
        "bg": "BG/forest.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "pic": "Eleanor_01_Shake",
        "skipTo": 8,
        "pos": "C",
@@ -5913,7 +5923,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/forest.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 8
       },
       {
@@ -5922,7 +5932,7 @@ const EVENTS = {
        ],
        "who": "CH_HERO_01",
        "bg": "BG/forest.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "pic": "Eleanor_01_Angry",
        "skipTo": 8,
        "pos": "C"
@@ -5934,7 +5944,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/forest.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 8
       },
       {
@@ -5945,7 +5955,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 29
       },
       {
@@ -5954,7 +5964,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 29
       },
       {
@@ -5963,7 +5973,7 @@ const EVENTS = {
        ],
        "who": "CH_LINA",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "pic": "LiNa_01_Normal",
        "skipTo": 29,
        "pos": "C"
@@ -5974,7 +5984,7 @@ const EVENTS = {
        ],
        "who": "CH_SUMMONER",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 29
       },
       {
@@ -5984,7 +5994,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 29
       },
       {
@@ -5993,7 +6003,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 29
       },
       {
@@ -6002,7 +6012,7 @@ const EVENTS = {
        ],
        "who": "CH_LINA",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "pic": "LiNa_01_Normal",
        "skipTo": 29,
        "pos": "C"
@@ -6013,7 +6023,7 @@ const EVENTS = {
        ],
        "who": "CH_SUMMONER",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 29
       },
       {
@@ -6022,7 +6032,7 @@ const EVENTS = {
        ],
        "who": "CH_LINA",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "pic": "LiNa_01_Normal",
        "skipTo": 29,
        "pos": "C"
@@ -6033,7 +6043,7 @@ const EVENTS = {
        ],
        "who": "CH_SUMMONER",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "shake": "small",
        "skipTo": 29
       },
@@ -6043,7 +6053,7 @@ const EVENTS = {
        ],
        "who": "CH_SUMMONER",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 29
       },
       {
@@ -6052,7 +6062,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 29
       },
       {
@@ -6061,7 +6071,7 @@ const EVENTS = {
        ],
        "who": "CH_SUMMONER",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 29
       },
       {
@@ -6070,7 +6080,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 29,
        "cast": {
         "C": "CH_LINA"
@@ -6082,7 +6092,7 @@ const EVENTS = {
        ],
        "who": "CH_LINA",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "pic": "LiNa_01_Shy",
        "skipTo": 29,
        "pos": "C"
@@ -6093,7 +6103,7 @@ const EVENTS = {
        ],
        "who": "CH_SUMMONER",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 29
       },
       {
@@ -6103,7 +6113,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 29
       },
       {
@@ -6112,7 +6122,7 @@ const EVENTS = {
        ],
        "who": "CH_LINA",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "pic": "LiNa_01_Shy",
        "skipTo": 29,
        "pos": "C"
@@ -6123,7 +6133,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 29
       },
       {
@@ -6132,7 +6142,7 @@ const EVENTS = {
        ],
        "who": "CH_LINA",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "pic": "LiNa_01_Shy",
        "skipTo": 29,
        "pos": "C"
@@ -6143,7 +6153,7 @@ const EVENTS = {
        ],
        "who": "CH_LINA",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "pic": "LiNa_01_Shy",
        "skipTo": 29,
        "pos": "C"
@@ -6154,7 +6164,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 37,
        "cast": {
         "C": "CH_LINA"
@@ -6166,7 +6176,7 @@ const EVENTS = {
        ],
        "who": "CH_LINA",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "pic": "LiNa_01_Shy",
        "skipTo": 37,
        "pos": "C"
@@ -6177,7 +6187,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 37
       },
       {
@@ -6186,7 +6196,7 @@ const EVENTS = {
        ],
        "who": "CH_SUMMONER",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 37
       },
       {
@@ -6195,16 +6205,16 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": 37
       },
       {
        "lines": [
-        "「嗯……啾嗯……哈……」"
+        "一段時間後。"
        ],
-       "who": "CH_LINA",
+       "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "pic": "LiNa_01_Shy",
        "skipTo": 37,
        "pos": "C"
@@ -6215,7 +6225,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "fx": "magic",
        "cg": null,
        "cast": {
@@ -6231,7 +6241,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": "end"
       },
       {
@@ -6242,7 +6252,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": "end"
       },
       {
@@ -6251,7 +6261,7 @@ const EVENTS = {
        ],
        "who": "",
        "bg": "BG/castle_room.webp",
-       "bgm": "story",
+       "bgm": "sad",
        "skipTo": "end"
       }
      ],
@@ -6347,7 +6357,7 @@ function normPages(arr, fallback) {
     if (o.bg === null || mpath(o.bg)) p.bg = o.bg; // bg：換背景（換了就清場）；null＝回預設背景
     if (o.zoom === true || POSS.includes(o.zoom)) p.zoom = o.zoom; // zoom：只作用於這一句
     if (o.fall === true || o.fall === false || POSS.includes(o.fall)) p.fall = o.fall; // fall：指定站位立繪倒下（true＝說話者）；false＝站起來
-    if (o.bgm === null || ['story', 'sad', 'prologue'].includes(o.bgm)) p.bgm = o.bgm; // bgm：GameAudio.setScene；null＝回自動場景
+    if (o.bgm === null || ['story','sad','prologue','ambush','prebattle','battle','boss','castle','title','none'].includes(o.bgm)) p.bgm = o.bgm; // bgm：GameAudio.setScene；null＝回自動場景
     if (FX_LIST.includes(o.fx)) p.fx = o.fx; // fx：這一句顯示時播一次畫面特效（lightning／slash／arrows／holy／greatsword），不擋文字、不影響點擊
     if (typeof o.se === 'string' && /^[a-z_]{1,24}$/.test(o.se)) p.se = o.se; // se：這一句顯示時播一次
 
@@ -6561,7 +6571,7 @@ function stageAt(c, i, pages) {
     if (pg.bg !== undefined) { if ((pg.bg || null) !== bg) for (const p of POSS) slots[p] = null; bg = pg.bg || null; } // 換背景：清掉上一幕站位（這句的 cast 再明確指定）
     if (pg.cg !== undefined) cg = pg.cg || null;
     if (pg.bgm !== undefined) bgm = pg.bgm;
-    if (pg.cast) for (const p of POSS) { if (pg.cast[p] === null) slots[p] = null; else if (pg.cast[p] && pg.cast[p] !== 'CH_SUMMONER') put(p, pg.cast[p]); }
+    if (pg.cast) for (const p of POSS) { if (pg.cast[p] === null) slots[p] = null; else if (pg.cast[p] && pg.cast[p] !== 'CH_SUMMONER') { const [k,pic]=pg.cast[p].split(':'); put(p,k,pic); } }
     who = pg.who !== undefined ? pg.who : c.ev.charaId; spkPos = null;
     if (who && who !== 'CH_SUMMONER') {
       const had = POSS.find((p) => slots[p] && slots[p].who === who), pos = pg.pos || had || 'C';
