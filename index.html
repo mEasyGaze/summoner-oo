@@ -45,6 +45,11 @@ h3 { font-size: 18px; }
 .chip.gold { background: #44371a; color: var(--lantern); }
 
 /* 單位圖示 */
+.ico-img { width: 34px; height: 34px; object-fit: contain; flex: none; }
+.uic .ico-img { width: 80px; height: 80px; }
+.sp-r .ud-pic .ico-img { width: 150px; height: 150px; }
+.lslot .ico-img { width: 40px; height: 40px; }
+.pr-pic { background-size: contain; background-repeat: no-repeat; background-position: center; }
 .ico { width: 22px; height: 22px; background: var(--c, #888); flex: none; display: inline-block; }
 .ico.grunt { border-radius: 50%; }
 .ico.elite { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
@@ -150,7 +155,7 @@ h3 { font-size: 18px; }
 .stat { background: var(--panel2); border-radius: 6px; padding: 10px; display: grid; gap: 2px; }
 .stat small { color: var(--muted); font-size: 14px; }
 .stat b { font-size: 20px; font-family: var(--font-d); }
-.reward { color: var(--lantern); }
+.reward { color: var(--lantern); white-space: pre-line; line-height: 1.7; }
 
 /* ---------- 科技樹 ---------- */
 .tech-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
@@ -172,8 +177,10 @@ h3 { font-size: 18px; }
 
 /* ---------- 遊戲選單列 ---------- */
 .menubar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 8px 8px 8px 16px; margin-bottom: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
-.menubar h2 { flex: 1; min-width: 8em; font-size: 20px; }
-.menubar-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.menubar h2 { min-width: 8em; font-size: 20px; }
+#hub-next { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); min-height: 42px; padding: 6px 22px; font-weight: 700; white-space: nowrap; }
+#hub-next:hover, #hub-next:active { transform: translate(-50%, -50%); }
+.menubar-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 .menubar-btns .btn { min-height: 42px; padding: 6px 14px; }
 
 /* ---------- 開場劇情 ---------- */
@@ -242,8 +249,8 @@ h3 { font-size: 18px; }
 .mapboard { --mapimg: none; position: relative;  min-width: 0; margin: 0 auto; aspect-ratio: 3 / 2; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--mapimg) center / cover no-repeat, #1b2a22; }
 .mapbg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .level, .landmark { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: 0; padding: 0; text-align: center; color: var(--fg); }
-.level { width: 22%; } .landmark { width: 19%; }
-.level svg, .landmark svg { width: 100%; height: auto; display: block; transition: filter .15s; }
+.level { width: 10%; } .landmark { width: 19%; }
+.level svg, .landmark svg, .lm-img, .lv-img { width: 100%; height: auto; display: block; transition: filter .15s; }
 .level:hover:not(:disabled) svg, .landmark:hover svg { filter: brightness(1.2); }
 .level .nm, .landmark .nm { font: 700 13px/1.3 var(--font-d); text-shadow: 0 1px 3px #000; background: rgba(12, 9, 18, .78); padding: 1px 6px; border-radius: 4px; }
 .level .stars { color: var(--lantern); letter-spacing: 1px; font-size: 13px; text-shadow: 0 1px 3px #000; }
@@ -251,10 +258,10 @@ h3 { font-size: 18px; }
 .level .cap, .landmark .cap { font-size: 12px; color: var(--muted); background: rgba(12, 9, 18, .78); padding: 0 6px; border-radius: 4px; }
 .level.next .cap { background: var(--lantern); color: #1d1408; font-weight: 700; font-size: 13px; }
 .level.next svg { animation: glow 1.8s ease-in-out infinite; }
-.level.locked { cursor: not-allowed; } .level.locked svg { filter: grayscale(1) brightness(.62); } .level.locked .nm { color: var(--muted); }
+.level.locked { cursor: not-allowed; } .lv-img { opacity: .5; transition: opacity .15s; } .level:hover:not(:disabled) .lv-img { opacity: .8; } .level.locked svg, .level.locked .lv-img { filter: grayscale(1) brightness(.8); } .level .lock { position: absolute; top: 34%; left: 50%; transform: translate(-50%,-50%); font-size: 30px; text-shadow: 0 2px 6px #000; pointer-events: none; } .level.cleared .lv-img { filter: hue-rotate(35deg) saturate(1.2); } .level.next .lv-img { animation: glow 1.8s ease-in-out infinite; } .level.locked .nm { color: var(--muted); }
 .level.focus svg { filter: drop-shadow(0 0 12px #fff); }
 .landmark .mark { position: absolute; top: -6px; right: 8%; width: 22px; height: 22px; border-radius: 50%; background: #e2574c; color: #fff; font: 700 16px/22px var(--font-b); text-align: center; animation: pulse 1.6s ease-in-out infinite; }
-.lm-kingdom { cursor: help; }
+.lm-kingdom { cursor: help; width: 26%; } .lm-castle .lm-img { width: 48%; margin: 0 auto; }
 @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 3px rgba(255, 217, 138, .5)); } 50% { filter: drop-shadow(0 0 13px rgba(255, 217, 138, .95)); } }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(226, 87, 76, .6); } 50% { box-shadow: 0 0 0 8px rgba(226, 87, 76, 0); } }
 @media all { .level .nm, .landmark .nm { font-size: 16px; } .level .stars, .level .cap, .landmark .cap { font-size: 14px; } .level .flag { font-size: 14px; } }
@@ -282,7 +289,7 @@ h3 { font-size: 18px; }
 .load-grid .detail { position: sticky; top: 0; }
 .ucards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
 .ucard { display: flex; flex-direction: column; gap: 6px; padding: 10px; min-height: 196px; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
-.ucard .uic { width: 100%; height: 44px; border-radius: 6px; border: 1px dashed var(--line2); display: grid; place-items: center; background: #1c1429 center/contain no-repeat; }
+.ucard .uic { width: 100%; height: 84px; overflow: hidden; border-radius: 6px; border: 1px dashed var(--line2); display: grid; place-items: center; background: #1c1429 center/contain no-repeat; }
 .ucard .un { font: 700 16px/1.3 var(--font-d); overflow-wrap: anywhere; }
 .ucard .um { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; min-height: 18px; }
 .ucard .ud { flex: 1; font-size: 14px; color: var(--muted); line-height: 1.5; }
@@ -398,8 +405,55 @@ h3 { font-size: 18px; }
 .lslot .k { color: var(--muted); font-size: 13px; }
 .lslot .sbody { flex: 1; min-width: 0; display: grid; justify-items: center; gap: 2px; padding: 4px 0; background: none; border: 0; font-size: 13px; line-height: 1.25; }
 .lslot .sbody.sel .sn { color: var(--lantern); }
-.lslot .mv { width: 22px; align-self: stretch; padding: 0; background: none; border: 0; border-radius: 6px; color: var(--fg); font-size: 13px; }
-.lslot .mv:hover:not(:disabled) { background: var(--line); } .lslot .mv:disabled { opacity: .25; }
+.smtabs { align-items: center; flex-wrap: wrap; }
+.smtabs[hidden] { display: none; }
+.smtabs .tg { color: var(--muted); font-size: 14px; letter-spacing: .1em; }
+.smtabs .tsep { color: var(--line2); margin: 0 6px; }
+/* 能力頁：整頁（不透明底），不是彈窗 */
+#m-summon { background: radial-gradient(ellipse at 30% 20%, #2a1f40 0%, #171022 75%); display: block; }
+#m-summon .box.smpage { width: 100%; height: 100%; max-height: 100%; background: transparent; border: 0; border-radius: 0; }
+#m-summon .mh { padding-right: 52px; }
+#sm-body { display: flex; flex-direction: column; padding: 12px 20px 16px; gap: 0; }
+#sm-body > div { flex: 1 0 auto; }
+#sm-body > div[hidden] { display: none; }
+#sm-body > .split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
+#sm-body > .split[hidden] { display: none; }
+.sp-l { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sp-l .fine { min-height: 0; margin: 0; }
+.sp-r { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 12px; background: var(--panel); border: 1px solid var(--line2); border-radius: 10px; }
+.sp-r .ud-pic { height: 150px; aspect-ratio: auto; }
+.sp-r .ud-pic .ico { width: 92px; height: 92px; }
+.sp-r .ud-name { font-size: 20px; display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.sp-r .ud-stats { font-size: 15px; padding: 2px 12px; }
+.sp-r .ud-stats dt, .sp-r .ud-stats dd { padding: 5px 0; }
+.sp-r .cbtn { margin-top: auto; }
+#sm-body .ucards { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+#sm-body .ucard, #sm-body .lcard { min-height: 0; padding: 8px; gap: 5px; justify-content: space-between; }
+#sm-body .ucard .um { justify-content: center; }
+#sm-body .ucard .un { text-align: center; }
+#sm-pane-load .ucards { flex: 1; grid-auto-rows: 1fr; }
+#sm-pane-load .ucard .cbtn { height: 36px; min-height: 36px; }
+#sm-pane-talent section { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+#sm-body #sm-pane-talent .ucards { flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+#sm-pane-talent .ucard { justify-content: center; cursor: pointer; }
+#sm-pane-talent .ucard .uic { height: 90px; }
+#sm-pane-talent .ucard .uic .ico { width: 48px; height: 48px; }
+#sm-body .ucard.sel { border-color: var(--lantern); box-shadow: 0 0 0 3px var(--lantern); background: #33283f; }
+.sp-r .ud-desc { padding: 10px 12px; background: var(--panel2); border-radius: 8px; line-height: 1.6; font-size: 15px; }
+button.lslot { cursor: grab; width: 100%; padding: 4px; color: var(--fg); font: inherit; font-size: 14px; display: grid; justify-items: center; align-content: center; gap: 2px; }
+.lslot.over { border-color: var(--lantern); box-shadow: 0 0 0 2px var(--lantern) inset; }
+.lslot.src { opacity: .4; }
+.lcard[data-drag] { user-select: none; -webkit-user-select: none; }
+[data-drag] .uic, [data-drag] .un, button.lslot { touch-action: none; }
+.drag-ghost { position: fixed; z-index: 9999; pointer-events: none; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: #33283f; border: 1px solid var(--lantern); color: var(--fg); font-size: 15px; box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+.ud-pic { width: 100%; flex: 1; min-height: 200px; border: 1px dashed var(--line2); border-radius: 10px; display: grid; place-items: center; background: #1c1429 center/contain no-repeat; }
+.ud-pic .ico { width: 190px; height: 190px; }
+.ud-name { font: 700 26px/1.3 var(--font-d); }
+.ud-stats { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 0; margin: 0; background: var(--panel2); border-radius: 8px; padding: 6px 14px; }
+.ud-stats dt, .ud-stats dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.ud-stats dt { color: var(--muted); }
+.ud-stats dt:last-of-type, .ud-stats dd:last-of-type { border-bottom: 0; }
+.ud-stats .nx { color: var(--lantern); }
 .lcard { cursor: pointer; min-height: 268px; }
 .lcard.sel { border-color: var(--lantern); box-shadow: 0 0 0 1px var(--lantern); }
 .ucard .uic { position: relative; }
@@ -458,7 +512,7 @@ body { padding: 0; }
 /* 地圖／魔王城 */
 #scr-hub { display: flex; flex-direction: column; gap: 10px; }
 #scr-hub[hidden] { display: none; }
-.menubar { flex: none; margin-bottom: 0; margin-right: 44px; }
+.menubar { position: relative; flex: none; margin-bottom: 0; margin-right: 44px; }
 #viewbar { display: none !important; }
 #view-map, #view-castle { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
 #view-map[hidden], #view-castle[hidden] { display: none; }
@@ -479,6 +533,13 @@ body { padding: 0; }
 .tip button { position: absolute; right: 2px; top: 2px; width: 24px; height: 24px; padding: 0; line-height: 1; border: 0; background: transparent; color: var(--muted); font-size: 14px; pointer-events: auto; }
 .tip button:hover { color: var(--fg); }
 /* 設定／製作人名單 */
+#m-settings .box.bh-m { height: min(720px, 100%); }
+#m-settings .mb { gap: 8px; padding-top: 12px; padding-bottom: 12px; }
+#m-settings .fine { min-height: 0; margin: 0; }
+/* 能力頁開著時提示改到上方，不蓋住卡片按鈕 */
+body:has(#m-summon:not([hidden])) #toast { bottom: auto; top: 10px; pointer-events: none; }
+.setgrp { display: grid; gap: 8px; border-top: 1px solid var(--line2); padding-top: 10px; }
+.setgrp.leave { margin-top: 24px; }
 .vrow { display: grid; grid-template-columns: 9em minmax(0, 1fr) 3.2em; gap: 12px; align-items: center; }
 .vrow label { color: var(--fg); }
 .vrow.dis label, .vrow.dis output { color: var(--muted); }
@@ -518,15 +579,13 @@ body { padding: 0; }
   <section id="scr-hub" class="screen" hidden>
     <nav class="menubar" aria-label="遊戲選單">
       <h2 id="hub-title">關卡地圖</h2>
+      <button class="btn primary" id="hub-next" type="button">挑戰下一關</button>
       <div class="menubar-btns">
         <span class="chip gold num" id="pts" hidden></span>
-        <button class="btn primary" id="hub-next" type="button">下一關</button>
         <button class="btn" id="hub-summon" type="button">能力</button>
         <button class="btn" id="hub-story" type="button">劇情回顧</button>
-        <button class="btn" id="hub-save" type="button">存檔</button>
         <button class="btn" id="hub-settings" type="button">設定</button>
         <button class="btn" id="hub-credits" type="button" hidden>製作人名單</button>
-        <button class="btn ghost" id="hub-back" type="button">回到標題</button>
       </div>
     </nav>
     <div class="viewbar" id="viewbar" hidden></div>
@@ -537,7 +596,7 @@ body { padding: 0; }
     <div id="view-castle" hidden>
       <div class="castle" id="castle" data-art="castle">
         <button class="btn castle-back" id="castle-back" type="button">← 地圖</button>
-        <div class="scene-tag">魔王城・大廳（場景圖佔位）</div>
+        <div class="scene-tag">魔王城・大廳</div>
         <div class="npcs" id="npcs"></div>
         <button class="prison-door" id="prison-door" type="button"><span class="bars" aria-hidden="true"></span><b>監獄</b><small id="prison-count"></small></button>
       </div>
@@ -589,6 +648,7 @@ body { padding: 0; }
         </div></div>
       <div class="vrow"><label>全螢幕</label><button class="btn" type="button" id="disp-fs">進入全螢幕</button></div>
       <p class="fine" style="max-width:none" id="disp-note"></p>
+      <div id="set-game" hidden><div class="setgrp"><h3>存檔</h3><div class="vrow"><label>進度</label><div class="seg"><button class="btn" type="button" id="set-save">存檔</button><button class="btn" type="button" id="set-load">讀檔</button></div></div></div><div class="setgrp leave"><h3>離開遊戲</h3><div class="vrow"><label>返回</label><button class="btn ghost" type="button" id="set-title">回到標題</button></div></div></div>
     </div>
   </div>
 </div>
@@ -635,28 +695,26 @@ body { padding: 0; }
 </div>
 
 <div class="modal" id="m-summon" hidden>
-  <div class="box wide bh-l" role="dialog" aria-modal="true" aria-labelledby="sm-t">
+  <div class="box smpage" role="dialog" aria-modal="true" aria-labelledby="sm-t">
     <div class="mh"><h2 id="sm-t">能力</h2><div class="mh-r"><span class="chip gold num" id="sm-pts"></span><button class="btn x" id="sm-x" type="button" aria-label="關閉">✕</button></div></div>
-    <div class="tabbar"><button class="btn tab on" id="sm-tab-l" type="button">編成</button><button class="btn tab" id="sm-tab-p" type="button">強化</button></div>
-    <div class="mb">
-      <div id="sm-pane-load">
-        <div class="loadtop">
-          <h3>出戰編成 <span class="chip" id="load-count"></span></h3>
-          <p class="fine" style="max-width:none">用格位上的 ◀ ▶ 調整出戰順序，戰鬥中的卡片順序（數字鍵 1–5）和這裡一致。點卡片只會選取並看詳細，要用卡片上的按鈕出戰或下陣。</p>
+    <div class="tabbar smtabs"><span class="tg">隊伍</span><button class="btn tab on" id="sm-tab-l" type="button">編隊</button><span class="tsep" aria-hidden="true">｜</span><span class="tg">強化</span><button class="btn tab" id="sm-tab-t" type="button">天賦</button></div>
+    <div class="mb" id="sm-body">
+      <div id="sm-pane-load" class="split">
+        <div class="sp-l">
+          <h3>出戰隊伍 <span class="chip" id="load-count"></span></h3>
           <div class="lslots" id="slots"></div>
+          <p class="fine" style="max-width:none">拖曳上陣／換位，點格子下陣</p>
+          <div class="ucards" id="roster"></div>
+          <p class="fine" id="bank-note" style="max-width:none"></p>
         </div>
-        <div class="detail" id="unit-detail"></div>
-        <h3>兵種圖鑑</h3>
-        <div class="ucards" id="roster"></div>
-        <p class="fine" id="roster-note" style="max-width:none"></p>
-        <p class="fine" id="bank-note" style="max-width:none"></p>
+        <aside class="sp-r" id="sm-side" aria-live="polite"></aside>
       </div>
-      <div id="sm-pane-up" hidden>
-        <h3>兵種強化</h3>
-        <div class="ucards" id="sm-list"></div>
-        <h3>軍團強化</h3>
-        <div class="ucards" id="sm-perks"></div>
-        <p class="fine" id="sm-note" style="max-width:none"></p>
+      <div id="sm-pane-talent" class="split" hidden>
+        <div class="sp-l">
+          <section><h3>召喚師技能</h3><div class="ucards" id="sm-skills"></div></section>
+          <section><h3>軍團強化</h3><div class="ucards" id="sm-perks"></div></section>
+        </div>
+        <aside class="sp-r" id="sm-tside" aria-live="polite"></aside>
       </div>
     </div>
   </div>
@@ -868,7 +926,7 @@ const PERKS = [
 ];
 const PERK_PER = { de: 15, rage: 12, tp: 1 };
 /* 玩家技能「魔力封印」：通關第一關（LEVELS id 1）後開放，每場限用一次。持續秒數、移動／攻擊速度降低比例、BOSS 持續時間倍率、點選容許半徑 */
-const SEAL = { dur: 5, uses: 1, unlockAfter: 1, spd: 0.4, bossMul: 0.5, pick: 28, tentative: true };
+const SEAL = { dur: 4.5, perLv: 0.5, maxLv: 3, cost: [2, 3, 4], uses: 1, unlockAfter: 1, spd: 0.4, bossMul: 0.5, pick: 28, tentative: true };
 /* 遠程單位（骷髏弓手、暗影術士）站位：距離帶 lo～hi（倍數×射程）、中心 mid、後退速度倍率 back（< 1，冒險者追得到）、同種分散半徑 spread（像素） */
 const RANGED = { lo: 0.62, hi: 0.9, mid: 0.76, back: 0.85, spread: 64 };
 /* 覺醒預設值：關卡／倖存者資料沒填時才用（awaken＝時間比例、awakenHp＝血量比例、awakenMul 攻擊倍率、awakenSpd 速度倍率、awakenHeal 回血比例） */
@@ -883,25 +941,25 @@ function upDesc(id) {
 
 const LEVELS = [
   {
-    id: 0, style: 1, tutorial: true, name: '序章　迷途的篝火', survivor: '新人冒險者', time: 120, xps: 2.2, hp: 450, speed: 68, armor: 0, regen: 2.5, dashCd: 28, deMul: 1.5,
+    id: 0, style: 1, tutorial: true, name: '序章　迷途旅途', survivor: '新人冒險者', time: 120, xps: 2.2, hp: 450, speed: 68, armor: 0, regen: 2.5, dashCd: 28, deMul: 1.5,
     weapons: { knife: 1 }, color: '#d9c9a0', awaken: null, pickupEvery: 14,
     intro: '被逐出王國的你，在路上撞見冒險者圍攻魔族的小隊。眼前只有一名落單的新人，先學會怎麼把他圍住。',
     traits: ['教學關卡', '只能用 2 種怪物', '冒險者攻擊力很弱'],
     obstacles: [{ x: 250, y: 170, r: 30 }, { x: 710, y: 430, r: 34 }, { x: 200, y: 440, r: 26 }],
     reward: ['archer', 'nest'], ground: ['#1b2a22', '#213229'],
-    after: '冒險者倒在營火旁。魔族的小隊長看著你的怪物，點了一下頭。',
+    after: '冒險者倒在營火旁。',
   },
   {
-    id: 1, style: 1, name: '第一章　荒廢的獵人營地', survivor: '見習獵人', time: 150, xps: 1.2, hp: 250, speed: 84, armor: 0, regen: 0, dashCd: 15,
+    id: 1, style: 1, name: '第一章　冒險者營地', survivor: '冒險者', time: 150, xps: 1.2, hp: 250, speed: 84, armor: 0, regen: 0, dashCd: 15,
     weapons: { knife: 1 }, color: '#e8c15d', awaken: null, pickupEvery: 9,
-    intro: '荒廢營地裡的女獵人。只會逃跑和撿東西，但升級後會用飛刀反擊。',
+    intro: '荒廢營地裡的冒險者。只會逃跑和撿東西，但升級後會用飛刀反擊。',
     traits: ['初始武器：飛刀', '閃避冷卻 15 秒'],
     obstacles: [{ x: 250, y: 170, r: 34 }, { x: 700, y: 430, r: 40 }, { x: 190, y: 450, r: 28 }, { x: 790, y: 150, r: 30 }, { x: 480, y: 80, r: 22 }],
     reward: ['spider', 'minotaur'], ground: ['#1b2a22', '#213229'],
     after: '獵人的飛刀掉在地上。你開始明白，只要他們分開，就不再可怕。',
   },
   {
-    id: 2, style: 2, name: '第一章　枯骨森林的聖光', survivor: '聖騎士', time: 170, xps: 1.1, hp: 470, speed: 76, armor: 2, regen: 1.2, dashCd: 18,
+    id: 2, style: 2, name: '第一章　聖光與枯骨', survivor: '聖騎士', time: 170, xps: 1.1, hp: 470, speed: 76, armor: 2, regen: 1.2, dashCd: 18,
     weapons: { aura: 1 }, color: '#f2e6b8', awaken: null, pickupEvery: 9,
     intro: '穿著重甲、緩慢回血的女聖騎士。聖光環會灼燒身邊所有怪物，不要讓雜兵白白送死。',
     traits: ['初始武器：聖光環', '護甲 2，每秒回血', '閃避冷卻 18 秒'],
@@ -910,11 +968,11 @@ const LEVELS = [
     after: '重甲的聖騎士倒下了。冒險者之間開始傳說，森林裡有東西在獵殺落單的人。',
   },
   {
-    id: 3, style: 1, name: '第一章　雙人巡邏隊', survivor: '巡邏兵＋斥候', time: 210, xps: 1.3, hp: 150, speed: 74, armor: 1, regen: 0, dashCd: 20,
+    id: 3, style: 1, name: '第一章　哨塔巡邏隊', survivor: '巡邏兵＋斥候', time: 210, xps: 1.3, hp: 210, speed: 74, armor: 1, regen: 0, dashCd: 20,
     weapons: { knife: 1 }, color: '#e8c15d', awaken: null, pickupEvery: 10,
     survivors: [
-      { name: '巡邏兵', hp: 150, speed: 74, armor: 1, regen: 0, dashCd: 20, weapons: { knife: 1 }, color: '#e0a35a', x: 200, y: 300, home: { x: 230, y: 300 } },
-      { name: '斥候', hp: 120, speed: 86, armor: 0, regen: 0, dashCd: 16, weapons: { knife: 1 }, color: '#8fd4a2', x: 760, y: 300, home: { x: 730, y: 300 } },
+      { name: '巡邏兵', hp: 210, speed: 74, armor: 1, regen: 0, dashCd: 20, weapons: { knife: 1 }, color: '#e0a35a', x: 200, y: 300, home: { x: 230, y: 300 } },
+      { name: '斥候', hp: 130, speed: 86, armor: 0, regen: 0, dashCd: 16, weapons: { knife: 1 }, color: '#8fd4a2', x: 760, y: 300, home: { x: 730, y: 300 } },
     ],
     hint: '兩名冒險者各自行動，兩人都倒下才算勝利。先把其中一人引開、拖住，再逐個擊破。',
     intro: '兩名冒險者一前一後巡邏。他們不會互相支援，只要拆開，就是兩場單人戰。',
@@ -924,15 +982,15 @@ const LEVELS = [
     after: '兩名巡邏兵倒下了。你的怪物第一次在沒有你指揮的時候，自己學會了分頭包抄。',
   },
   {
-    id: 4, style: 2, name: '第一章　增援前的暗夜', survivor: '戰士＋弓手', time: 230, xps: 1.6, hp: 240, speed: 76, armor: 1, regen: 0.8, dashCd: 18,
+    id: 4, style: 2, name: '第一章　戰爭前夕', survivor: '戰士冒險者＋遊俠冒險者', time: 230, xps: 1.6, hp: 280, speed: 76, armor: 1, regen: 0.8, dashCd: 18,
     weapons: { aura: 1 }, color: '#f2e6b8', awaken: null, pickupEvery: 10,
     survivors: [
-      { name: '近戰戰士', hp: 240, speed: 76, armor: 1, regen: 0.8, dashCd: 18, weapons: { aura: 1 }, wnames: { aura: '旋風斬' }, color: '#d97b66', x: 200, y: 330, home: { x: 230, y: 320 } },
-      { name: '遠程弓手', hp: 140, speed: 90, armor: 0, regen: 0, dashCd: 14, weapons: { knife: 1 }, wnames: { knife: '連珠箭' }, color: '#9ccf8a', x: 760, y: 270, home: { x: 730, y: 280 } },
+      { name: '戰士冒險者', hp: 280, speed: 76, armor: 1, regen: 0.8, dashCd: 18, weapons: { aura: 1 }, wnames: { aura: '旋風斬' }, color: '#d97b66', x: 200, y: 330, home: { x: 230, y: 320 } },
+      { name: '遊俠冒險者', hp: 150, speed: 90, armor: 0, regen: 0, dashCd: 14, weapons: { knife: 1 }, wnames: { knife: '連珠箭' }, color: '#9ccf8a', x: 760, y: 270, home: { x: 730, y: 280 } },
     ],
     hint: '戰士耐打、弓手脆弱。優先拖住弓手，再回頭圍住戰士。',
-    intro: '增援抵達之前的最後一個夜晚。一名近戰戰士和一名遠程弓手互相掩護，他們比巡邏兵更難纏。',
-    traits: ['戰士：旋風斬、護甲 1', '弓手：連珠箭、速度快', '兩人都要擊倒'],
+    intro: '增援抵達之前的最後一個夜晚。一名戰士冒險者和一名遊俠冒險者互相掩護，他們比巡邏兵更難纏。',
+    traits: ['戰士冒險者：旋風斬、護甲 1', '遊俠冒險者：連珠箭、速度快', '兩人都要擊倒'],
     obstacles: [{ x: 160, y: 130, r: 30 }, { x: 330, y: 330, r: 26 }, { x: 600, y: 160, r: 32 }, { x: 800, y: 330, r: 28 }, { x: 520, y: 480, r: 34 }, { x: 110, y: 420, r: 24 }, { x: 850, y: 520, r: 26 }, { x: 700, y: 60, r: 22 }],
     reward: ['meteor'], ground: ['#1f2330', '#262a3a'],
     after: '戰士和弓手都倒下了。遠處傳來號角聲，英雄已經在路上。',
@@ -957,7 +1015,7 @@ class Game {
     this.cards = loadout.map((id) => ({ id, cd: 0, heat: 0 }));
     this.ulv = (meta && meta.ulv) || {};
     const pk = (meta && meta.perk) || {};
-    this.de = (L.tutorial ? 90 : 60) + PERK_PER.de * (pk.de || 0); this.rage = 20 + PERK_PER.rage * (pk.rage || 0); this.tp = Math.min(5, PERK_PER.tp * (pk.tp || 0)); this.tpT = 0; this.rallyCd = 0; this.rallyPt = null; this.sealUnlocked = !!(meta && meta.sealUnlocked); this.sealLeft = this.sealUnlocked ? SEAL.uses : 0;
+    this.de = (L.tutorial ? 90 : 60) + PERK_PER.de * (pk.de || 0); this.rage = 20 + PERK_PER.rage * (pk.rage || 0); this.tp = Math.min(5, PERK_PER.tp * (pk.tp || 0)); this.tpT = 0; this.rallyCd = 0; this.rallyPt = null; this.sealLv = (meta && meta.sealLv) || 0; this.sealUnlocked = !!(meta && meta.sealUnlocked); this.sealLeft = this.sealUnlocked ? SEAL.uses : 0;
     this.owned = new Set();
     this.cnt = { total: 0, grunt: 0, elite: 0, boss: 0, building: 0, skill: 0 };
     this.mons = []; this.pend = []; this.proj = []; this.hz = []; this.gems = []; this.crates = [];
@@ -1081,7 +1139,7 @@ class Game {
     let best = null, bd = 1e9;
     for (const s of this.ss) { if (s.dead) continue; const d = Math.hypot(s.x - x, s.y - y); if (d <= s.r + SEAL.pick && d < bd) { bd = d; best = s; } }
     if (!best) return { ok: false, why: '沒有選到目標', noTarget: true };
-    const dur = SEAL.dur * (this.L.boss ? SEAL.bossMul : 1);
+    const dur = (SEAL.dur + SEAL.perLv * this.sealLv) * (this.L.boss ? SEAL.bossMul : 1);
     best.seal = dur; best.sealMax = dur; this.sealLeft--; this.stats.seals = (this.stats.seals || 0) + 1;
     this.fx.push({ type: 'ring', x: best.x, y: best.y, r: 48, t: 0.6, max: 0.6, color: '#c58cff' });
     this.say('魔力封印：' + (this.ss.length > 1 ? best.name : '倖存者') + '暫時無法施放技能（' + dur + ' 秒）。');
@@ -1629,7 +1687,7 @@ const GameAudio = (() => {
     hurt:    { f: ['creature_hurt_01', 'creature_hurt_02'], vol: 0.7, max: 3, unitGap: 400 }, // 生物受傷（限流）
     die:     { f: ['creature_die_01'] },                                      // 生物死亡
     roar:    { f: ['creature_roar_02', 'creature_roar_03'], max: 2 },         // 魔物吼叫
-    thunder: { f: ['thunder'], max: 1 },                                      // 雷擊（整支播完才能再播）
+    thunder: { f: ['thunder','thunder-awake'], max: 1 },                                      // 雷擊（整支播完才能再播）
     gong:    { f: ['gong_01'] },                                              // 集結令、結算提示
     glass:   { f: ['glass_04'] },                                             // 冰霜、封印碎裂
     chain:   { f: ['chain_03'] },                                             // 鎖鏈、捆綁、監獄
@@ -1810,7 +1868,7 @@ const fmtTime = (s) => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ---------- 美術佔位：之後換圖只改這裡（值可填 data: URI 或同資料夾的相對路徑；空字串＝維持色塊） ---------- */
-const ART = { map: '', castle: 'BG/castle_hall.webp', bg: { castle: 'BG/castle_hall.webp' }, portrait: {
+const ART = { map: 'BG/map_bg.webp', landmark: { castle: 'MAP/demon_castle.webp', kingdom: 'MAP/kingdom.webp' }, level: { 0:'MAP/lv0.webp',1:'MAP/lv1.webp',2:'MAP/lv2.webp',3:'MAP/lv3.webp',4:'MAP/lv4.webp',5:'MAP/lv5.webp' }, castle: 'BG/castle_hall.webp', bg: { castle: 'BG/castle_hall.webp' }, portrait: {
   CH_LINA: 'PORTRAIT/LiNa_01_Normal.webp', CH_HERO_01: 'PORTRAIT/Eleanor_01_Normal.webp',
   CH_ADV_00: 'PORTRAIT/NPC_Male.webp', CH_ADV_01: 'PORTRAIT/NPC_Female.webp', CH_ADV_02: 'PORTRAIT/NPC_Female.webp',
   CH_ADV_03A: 'PORTRAIT/NPC_Male.webp', CH_ADV_03B: 'PORTRAIT/NPC_Female.webp', CH_ADV_04A: 'PORTRAIT/NPC_Male.webp', CH_ADV_04B: 'PORTRAIT/NPC_Female.webp',
@@ -1824,22 +1882,22 @@ function applyArt(e, key, url) { e.style.setProperty('--' + key + 'img', url ? '
 /* 監獄名冊：level＝打贏該關即抓捕（同一個 id 只會進名冊一次）；name:null＝尚未登場，永遠顯示 ？？？ */
 const PRISON = [
   { id: 'CH_ADV_00', kind: 'adv', name: '新人冒險者', level: 0, supp: false },
-  { id: 'CH_ADV_01', kind: 'adv', name: '見習獵人', level: 1, supp: true },
+  { id: 'CH_ADV_01', kind: 'adv', name: '冒險者', level: 1, supp: true },
   { id: 'CH_ADV_02', kind: 'adv', name: '聖騎士', level: 2, supp: true },
   { id: 'CH_ADV_03A', kind: 'adv', name: '巡邏兵', level: 3, supp: false },
   { id: 'CH_ADV_03B', kind: 'adv', name: '斥候', level: 3, supp: true },
-  { id: 'CH_ADV_04A', kind: 'adv', name: '近戰戰士', level: 4, supp: false },
-  { id: 'CH_ADV_04B', kind: 'adv', name: '遠程弓手', level: 4, supp: true },
+  { id: 'CH_ADV_04A', kind: 'adv', name: '戰士冒險者', level: 4, supp: false },
+  { id: 'CH_ADV_04B', kind: 'adv', name: '遊俠冒險者', level: 4, supp: true },
   { id: 'CH_HERO_01', kind: 'hero', name: '雷之英雄', level: 5, supp: true },
   { id: 'CH_HERO_02', kind: 'hero', name: null, level: -1, supp: true },
   { id: 'CH_HERO_03', kind: 'hero', name: null, level: -1, supp: true },
   { id: 'CH_HERO_04', kind: 'hero', name: null, level: -1, supp: true },
   { id: 'CH_HERO_05', kind: 'hero', name: null, level: -1, supp: true },
 ];
-/* supp：這名俘虜能不能「補充能力」（明確欄位，不用名字猜）。新人冒險者、第三關巡邏兵、第四關近戰戰士為 false，其餘 true。 */
+/* supp：這名俘虜能不能「補充能力」（明確欄位，不用名字猜）。新人冒險者、第三關巡邏兵、第四關戰士冒險者為 false，其餘 true。 */
 /* 地圖：每關一塊地形區域（x、y＝中心點，佔地圖寬高的百分比；k＝地形種類）。魔王城在左、王國在右。 */
-const MAP_NODES = { 0: { x: 25, y: 76, k: 'camp' }, 1: { x: 26, y: 25, k: 'hunt' }, 2: { x: 48, y: 70, k: 'forest' }, 3: { x: 48, y: 22, k: 'patrol' }, 4: { x: 71, y: 76, k: 'dark' }, 5: { x: 70, y: 26, k: 'hero' } };
-const MAP_LM = { castle: { x: 11, y: 50 }, kingdom: { x: 89, y: 50 } };
+const MAP_NODES = { 0: { x: 30, y: 62, k: 'forest' }, 1: { x: 17, y: 80, k: 'camp' }, 2: { x: 42, y: 38, k: 'spooky' }, 3: { x: 60, y: 38, k: 'tower' }, 4: { x: 48, y: 76, k: 'heroes' }, 5: { x: 62, y: 80, k: 'pit' } };
+const MAP_LM = { castle: { x: 19, y: 32 }, kingdom: { x: 84, y: 58 } };
 const CASTLE_NPCS = [{ id: 'CH_LINA', name: '莉娜', lina: true }, { id: 'CH_NPC_GUARD', name: '魔族守衛' }, { id: 'CH_NPC_HERALD', name: '魔族傳令兵' }];
 
 /* ---------- 存檔 ---------- */
@@ -1852,16 +1910,21 @@ try { localStorage.setItem('__rs', '1'); localStorage.removeItem('__rs'); STORE_
 function newProfile() {
   return { cleared: {}, unlocked: START_UNLOCK.slice(), loadout: START_UNLOCK.slice(), lastLevel: 0, savedAt: 0, storySeen: false, eventsSeen: [], tpBank: 0,
     ver: 5, act5Seen: false, tutSeen: false, abilityTutSeen: false, captured: [], points: 0, linaMet: false, talkReady: false, talkPts: 1, bond: 1, drained: 0, choices: {}, ulv: {}, perk: {},
-    lossCount: 0, prisonOpen: false, prisonUsed: [], bondFirst: [], linaStage: 'done', talkFirst: -1, linaOutfit: 'escape' };
+    sealLv: 0, linaGiven: false, lossCount: 0, prisonOpen: false, prisonUsed: [], bondFirst: [], linaStage: 'done', talkFirst: -1, linaOutfit: 'escape' };
 }
-/* 場外升級：解鎖兵種要花升級點；強化讓下次戰鬥的怪物更強（見 sim.js 的 UNIT_UP） */
+/* 場外升級：解鎖兵種要花能力點；強化讓下次戰鬥的怪物更強（見 sim.js 的 UNIT_UP） */
 const UNLOCK_COST = { archer: 1, nest: 2, spider: 2, minotaur: 2, troll: 3, camp: 3, hexer: 2, meteor: 3 };
 const GRUNT_UP_COST = [1, 1, 2]; // 雜兵強化費用：第 1 級 1 點、第 2 級 1 點、第 3 級 2 點
 const upCost = (id, lv) => (UNITS[id].kind === 'grunt' ? GRUNT_UP_COST[Math.min(2, lv)] : ((UNITS[id].kind === 'grunt' ? 1 : (UNITS[id].kind === 'elite' || UNITS[id].kind === 'building') ? 2 : 3) + lv));
 const unitGate = (id) => LEVELS.find((L) => L.reward.includes(id)) || null;
 const unitAvail = (id) => { const g = unitGate(id); return !!(g && profile.cleared[g.id]); };
-/* 莉娜補點：依「補點前」的好感度給點 1–2→1、3–4→2、5–6→3、7–9→4、10→5 */
-const linaPts = (b) => (b >= 10 ? 5 : b >= 7 ? 4 : b >= 5 ? 3 : b >= 3 ? 2 : 1);
+/* 莉娜補點：第一次固定 4 點；之後依「補點前」的好感度給點 1–2→2、3–4→3、5–6→4、7–9→5、10→6 */
+const LINA_FIRST_PTS = 4;
+const linaPts = (b) => (b >= 10 ? 6 : b >= 7 ? 5 : b >= 5 ? 4 : b >= 3 ? 3 : 2);
+/* 監獄補點：普通俘虜 2 點、五大英雄 3 點 */
+const SUPP_PTS = { adv: 2, hero: 3 };
+const isMon = (id) => UNITS[id].kind !== 'skill';
+const skillIds = () => profile.unlocked.filter((id) => !isMon(id));
 /* 莉娜換裝：好感度大於 5 才開放。只影響魔王城（大廳與 NPC 對話）的立繪；事件劇情的立繪仍照事件資料的 pic，不跟著換。 */
 const OUTFIT_BOND = 5;
 const OUTFITS = [{ id: 'escape', name: '逃亡裝', n: 1 }, { id: 'maid', name: '女僕裝', n: 2 }];
@@ -1880,9 +1943,9 @@ function sanitize(p) {
   if (!p || typeof p !== 'object') return n;
   if (p.cleared && typeof p.cleared === 'object') for (const k of Object.keys(p.cleared)) { const id = +k; if (LEVELS.some((l) => l.id === id)) n.cleared[id] = { stars: clamp(+(p.cleared[k] && p.cleared[k].stars) || 1, 1, 3) }; }
   if (Array.isArray(p.unlocked)) for (const id of p.unlocked) if (UNITS[id] && !n.unlocked.includes(id)) n.unlocked.push(id);
-  if (Array.isArray(p.loadout)) n.loadout = p.loadout.filter((id, i, a) => UNITS[id] && n.unlocked.includes(id) && a.indexOf(id) === i).slice(0, 5);
-  else n.loadout = n.unlocked.slice(0, 5);
-  if (!n.loadout.length) n.loadout = n.unlocked.slice(0, 5);
+  if (Array.isArray(p.loadout)) n.loadout = p.loadout.filter((id, i, a) => UNITS[id] && isMon(id) && n.unlocked.includes(id) && a.indexOf(id) === i).slice(0, 5);
+  else n.loadout = n.unlocked.filter(isMon).slice(0, 5);
+  if (!n.loadout.length) n.loadout = n.unlocked.filter(isMon).slice(0, 5);
   if (Object.keys(n.cleared).length && !n.cleared[0]) n.cleared[0] = { stars: 1 }; // 舊存檔沒有序章，視為已通關
   n.storySeen = p.storySeen === true || Object.keys(n.cleared).length > 0;
   if (Array.isArray(p.eventsSeen)) for (const id of p.eventsSeen) if (typeof id === 'string' && /^[A-Za-z0-9_]{1,48}$/.test(id) && !n.eventsSeen.includes(id)) n.eventsSeen.push(id);
@@ -1894,12 +1957,14 @@ function sanitize(p) {
   n.lossCount = clamp(Math.floor(+p.lossCount) || 0, 0, 99); n.prisonOpen = p.prisonOpen === true; n.talkFirst = Number.isInteger(p.talkFirst) ? p.talkFirst : -1;
   if (Array.isArray(p.prisonUsed)) for (const id of p.prisonUsed) if (PRISON.some((x) => x.id === id) && !n.prisonUsed.includes(id)) n.prisonUsed.push(id);
   if (Array.isArray(p.bondFirst)) for (const id of p.bondFirst) if (LEVELS.some((l) => l.id === id) && !n.bondFirst.includes(id)) n.bondFirst.push(id);
+  n.sealLv = clamp(Math.floor(+p.sealLv) || 0, 0, SEAL.maxLv);
+  n.linaGiven = typeof p.linaGiven === 'boolean' ? p.linaGiven : n.bond > 1; // 舊存檔：好感度只有找莉娜補點會增加，>1 代表補過
   n.drained = clamp(Math.floor(+p.drained) || 0, 0, 99);
   n.linaOutfit = p.linaOutfit === 'maid' ? 'maid' : 'escape'; // 莉娜服裝：舊存檔沒有這欄 → 預設逃亡裝
   if (p.choices && typeof p.choices === 'object') for (const k of Object.keys(p.choices)) if (/^[A-Za-z0-9_]{1,48}$/.test(k) && typeof p.choices[k] === 'string' && /^[A-Za-z0-9_]{1,24}$/.test(p.choices[k])) n.choices[k] = p.choices[k];
   if (p.ulv && typeof p.ulv === 'object') for (const id of UNIT_ORDER) { const v = clamp(Math.floor(+p.ulv[id]) || 0, 0, UNIT_UP_MAX); if (v) n.ulv[id] = v; }
   if (p.perk && typeof p.perk === 'object') for (const pk of PERKS) { const v = clamp(Math.floor(+p.perk[pk.id]) || 0, 0, pk.max); if (v) n.perk[pk.id] = v; }
-  if (!(p.ver >= 2) && n.cleared[0]) { n.linaMet = true; n.points += 3; n.talkReady = true; n.talkPts = 1; } // 舊存檔：視為已認識莉娜，補發序章的升級點
+  if (!(p.ver >= 2) && n.cleared[0]) { n.linaMet = true; n.points += 3; n.talkReady = true; n.talkPts = 1; } // 舊存檔：視為已認識莉娜，補發序章的能力點
   n.talkReady = n.linaMet && (n.talkReady || p.talkReady === true);
   n.linaStage = n.talkReady ? 'ready' : (p.linaStage === 'rested' ? 'rested' : 'done');
   if (Array.isArray(p.captured)) for (const id of p.captured) if (PRISON.some((x) => x.id === id) && !n.captured.includes(id)) n.captured.push(id);
@@ -2013,7 +2078,8 @@ const fsActive = () => !!document.fullscreenElement;
 const fits720 = () => innerWidth >= STAGE_W && innerHeight >= STAGE_H;
 function fitStage() { // 自動填滿：以整個視窗為準，等比縮放；1280×720：固定原尺寸（視窗放不下時自動退回填滿）
   const vw = innerWidth, vh = innerHeight;
-  const auto = Math.min(vw / STAGE_W, vh / STAGE_H);
+  const sm = document.getElementById('m-summon'); // 能力頁開著時，舞台最大 1920×1080 置中
+  const auto = Math.min(vw / STAGE_W, vh / STAGE_H, sm && !sm.hidden ? 1920 / STAGE_W : Infinity);
   stageS = dispMode === '720' && fits720() ? 1 : auto;
   const x = Math.round((vw - STAGE_W * stageS) / 2), y = Math.round((vh - STAGE_H * stageS) / 2);
   const r = document.getElementById('rs-root'); r.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + stageS + ')';
@@ -2021,7 +2087,7 @@ function fitStage() { // 自動填滿：以整個視窗為準，等比縮放；1
   if (titleBg.on) { sizeTitleBg(); if (REDUCED) drawTitleBg(0); }
   fitAvg(); if (!$('#m-settings').hidden) renderSettings();
 }
-function openSettings() { renderSettings(); $('#m-settings').hidden = false; }
+function openSettings(inGame) { $('#set-game').hidden = !inGame; renderSettings(); $('#m-settings').hidden = false; }
 function renderSettings() {
   const v = GameAudio.getVolumes();
   for (const k of ['master', 'bgm', 'se']) { $('#vol-' + k).value = Math.round(v[k] * 100); $('#vol-' + k + '-o').textContent = Math.round(v[k] * 100) + '%'; }
@@ -2092,7 +2158,7 @@ function renderSaveList() {
 
 /* ---------- 地圖主介面 ---------- */
 const costText = (u) => (u.rage ? '怒氣 ' + u.rage : u.cost + ' DE');
-function icoHtml(id) { const u = UNITS[id]; return '<span class="ico ' + u.kind + '" style="--c:' + u.color + '"></span>'; }
+function icoHtml(id) { const u = UNITS[id]; return '<img class="ico-img" src="UNIT/' + id + '.webp" alt="" draggable="false">'; return '<span class="ico ' + u.kind + '" style="--c:' + u.color + '"></span>'; }
 function levelUnlocked(i) { return i === 0 || !!profile.cleared[LEVELS[i - 1].id]; }
 /* 節點狀態：已通關＝profile.cleared 有這一關；下一關＝第一個「已開放但還沒通關」的關卡；未開放＝上一關沒通關 */
 function nextLevelIdx() { return LEVELS.findIndex((L, i) => levelUnlocked(i) && !profile.cleared[L.id]); }
@@ -2114,9 +2180,9 @@ function setView(v) {
 function renderHub() {
   if (!levelUnlocked(selLevel)) selLevel = 0;
   $('#hub-credits').hidden = !profile.eventsSeen.includes('EV_CH1_END'); // 看過結局後，選單列也有製作人名單
-  const pc = $('#pts'); pc.hidden = !profile.linaMet; pc.textContent = '升級點 ' + profile.points;
+  const pc = $('#pts'); pc.hidden = !profile.linaMet; pc.textContent = '能力點 ' + profile.points;
   const n = nextLevelIdx(), nb = $('#hub-next');
-  nb.hidden = n < 0; $('#viewbar').hidden = n < 0; if (n >= 0) nb.textContent = '下一關：' + LEVELS[n].name;
+  nb.hidden = n < 0; $('#viewbar').hidden = n < 0; nb.textContent = '挑戰下一關';
   if (hubView === 'castle') renderCastle(); else renderMap();
   renderLoadout();
   $('#hub-title').textContent = hubTitle();
@@ -2161,7 +2227,7 @@ function renderMap() {
   const bd = $('#level-list'); bd.innerHTML = ''; applyArt(bd, 'map', ART.map);
   if (!ART.map) bd.insertAdjacentHTML('beforeend', MAP_BG);
   // 地標：魔王城（可進入）與王國（Demo 不開放）
-  const mk = (id, name, cap) => { const p = MAP_LM[id], b = el('button', 'landmark lm-' + id); b.type = 'button'; b.id = 'lm-' + id; b.style.left = p.x + '%'; b.style.top = p.y + '%'; b.innerHTML = landmarkSvg(id) + '<span class="nm">' + name + '</span>' + (cap ? '<span class="cap">' + cap + '</span>' : ''); return b; };
+  const mk = (id, name, cap) => { const p = MAP_LM[id], b = el('button', 'landmark lm-' + id); b.type = 'button'; b.id = 'lm-' + id; b.style.left = p.x + '%'; b.style.top = p.y + '%'; b.innerHTML = (ART.landmark[id] ? '<img class="lm-img" src="' + ART.landmark[id] + '" alt="">' : landmarkSvg(id)) + '<span class="nm">' + name + '</span>' + (cap ? '<span class="cap">' + cap + '</span>' : ''); return b; };
   const cb = mk('castle', '魔王城', profile.linaMet ? '' : '尚未開放'); if (profile.linaMet && profile.talkReady) cb.insertAdjacentHTML('afterbegin', '<span class="mark" aria-label="有人想和你說話">！</span>');
   if (profile.linaMet) cb.onclick = () => setView('castle');
   else { cb.classList.add('locked'); cb.setAttribute('aria-disabled', 'true'); cb.onclick = () => toast('魔王城尚未開放'); }
@@ -2172,15 +2238,15 @@ function renderMap() {
     const guide = L.id === 0 && !cl; // 新手引導：序章還沒通關時，標出這個節點
     const b = el('button', 'level ' + st + (L.boss ? ' boss' : '') + (guide ? ' guide' : '')); b.type = 'button'; b.dataset.lv = i; b.disabled = st === 'locked'; b.title = L.name;
     b.style.left = pos.x + '%'; b.style.top = pos.y + '%';
-    b.innerHTML = terrainSvg(pos.k, !!cl, st === 'locked') + '<span class="nm">' + esc(L.name.replace(/^(序章|第一章)　/, '')) + (L.boss ? ' <span class="chip hot">BOSS</span>' : '') + '</span>'
+    b.innerHTML = (ART.level[L.id] ? '<img class="lv-img" src="' + ART.level[L.id] + '" alt="">' : terrainSvg(pos.k, !!cl, st === 'locked')) + '<span class="nm">' + esc(L.name.replace(/^(序章|第一章)　/, '')) + (L.boss ? ' <span class="chip hot">BOSS</span>' : '') + '</span>'
       + (guide ? '<span class="sub">北境森林・被追殺的少女</span><span class="guide-bubble">點這裡開始</span>' : '')
       + (cl ? '<span class="stars">' + '★'.repeat(cl.stars) + '☆'.repeat(3 - cl.stars) + '</span><span class="flag">⚑ 已占領</span>' : '')
-      + (st === 'next' && !guide ? '<span class="cap">下一關</span>' : '') + (st === 'locked' ? '<span class="cap fog">通關上一關後開放</span>' : '');
+      + (st === 'locked' ? '<span class="lock" aria-hidden="true">🔒</span><span class="cap fog">通關上一關後開放</span>' : '');
     b.onclick = () => openLevel(i);
     bd.append(b);
   });
   const cl = Object.keys(profile.cleared).length, sc = Object.values(profile.cleared).reduce((a, c) => a + c.stars, 0);
-  $('#map-note').textContent = '通關 ' + cl + ' / ' + LEVELS.length + '　★' + sc + '　（地形與地標為圖形佔位，之後可換圖）';
+  $('#map-note').textContent = '通關 ' + cl + ' / ' + LEVELS.length + '　★' + sc;
 }
 /* 轉到關卡所在的地圖位置：切到地圖並讓該區域發光（整塊地圖一屏看完，不需捲動） */
 function focusLevel(i) {
@@ -2194,14 +2260,14 @@ function openLevel(i) {
   const L = LEVELS[i], cl = profile.cleared[L.id], st = lvState(i);
   $('#lv-t').textContent = L.name;
   const rw = L.reward.length ? L.reward.map((id) => UNITS[id].name).join('、') : '無（第一章最終戰，試玩版終點）';
-  const lo = profile.loadout.length ? profile.loadout.map((id) => UNITS[id].name).join('、') : '（尚未編成，請到「能力」→「編成」）';
+  const lo = profile.loadout.length ? profile.loadout.map((id) => UNITS[id].name).join('、') : '（尚未編隊，請到「能力」→「編隊」）';
   $('#lv-body').innerHTML = '<div class="lvinfo"><div class="row"><span class="stars">' + (cl ? '★'.repeat(cl.stars) + '☆'.repeat(3 - cl.stars) : '☆☆☆') + '</span>'
     + '<span class="chip ' + (st === 'next' ? 'gold' : '') + '">' + (cl ? '已通關' : '下一關') + '</span>' + (L.boss ? '<span class="chip hot">BOSS</span>' : '') + '</div>'
     + (L.id === 0 && !cl ? '<div class="tutbanner"><b>救援＋戰鬥教學關</b>森林裡有一名女性正被冒險者追殺。出擊後會先看一段劇情，接著進入戰鬥教學：學會召喚怪物，打倒追殺她的冒險者。</div>' : '')
     + '<p>' + esc(L.intro) + '</p>'
     + '<dl class="kv"><dt>敵人</dt><dd>' + esc(L.survivor) + '</dd><dt>限時</dt><dd class="num">' + fmtTime(L.time) + '</dd>'
     + '<dt>特徵</dt><dd>' + L.traits.map((t) => '<span class="chip">' + esc(t) + '</span>').join(' ') + '</dd>'
-    + '<dt>通關開放解鎖</dt><dd>' + esc(rw) + '</dd><dt>目前編成</dt><dd>' + esc(lo) + '</dd></dl></div>';
+    + '<dt>通關開放解鎖</dt><dd>' + esc(rw) + '</dd><dt>目前編隊</dt><dd>' + esc(lo) + '</dd></dl></div>';
   $('#btn-start').disabled = !profile.loadout.length;
   $('#m-level').hidden = false; $('#btn-start').focus();
 }
@@ -2224,7 +2290,7 @@ function renderCastle() {
     box.append(b);
   }
   $('#prison-count').textContent = '抓捕 ' + profile.captured.length + ' / ' + PRISON.length;
-  $('#castle-note').textContent = '點擊人物可以對話，頭上有「！」的人有話想說。莉娜好感度 ' + profile.bond + ' / 10。背景與人物圖為佔位。';
+  $('#castle-note').textContent = '點擊人物可以對話，頭上有「！」的人有話想說。莉娜好感度 ' + profile.bond + ' / 10。';
 }
 /* ---------- 監獄名冊（只做呈現）---------- */
 function captureFor(levelId) { // 抓捕：同一個 id 只會進名冊一次；重打同一關不會重複
@@ -2241,19 +2307,19 @@ function suppCtl(x, got) { // 俘虜補點：開放後已抓捕者顯示 可補�
 function prisonSupp(id) {
   const x = PRISON.find((p) => p.id === id);
   if (!x || !profile.prisonOpen || !x.supp || !profile.captured.includes(id) || profile.prisonUsed.includes(id)) return false;
-  profile.prisonUsed.push(id); profile.points = Math.min(999, profile.points + 1);
+  const got = SUPP_PTS[x.kind]; profile.prisonUsed.push(id); profile.points = Math.min(999, profile.points + got);
   profile.savedAt = Date.now(); writeSlot('auto', profile); GameAudio.playSe('gem');
-  toast('系統：獲得升級點 +1'); renderPrison(); renderHub(); return true;
+  toast('系統：獲得能力點 +' + got); renderPrison(); renderHub(); return true;
 }
 function renderPrison() {
   const body = $('#pr-body'); body.innerHTML = '';
-  if (profile.prisonOpen) body.append(el('p', 'fine', '俘虜區域已開放：每名可補點的俘虜，每回合補 1 次，給 1 點升級點。打完一場（勝利、時間結束、達條件撤退）後重置。'));
+  if (profile.prisonOpen) body.append(el('p', 'fine', '俘虜區域已開放：每名可補點的俘虜，每回合補 1 次：冒險者給 2 點、五大英雄給 3 點能力點。打完一場（勝利、時間結束、達條件撤退）後重置。'));
   for (const [kind, title] of [['adv', '冒險者'], ['hero', '五大英雄']]) {
     const sec = el('div', 'pr-sec'); sec.append(el('h3', '', title));
     for (const x of PRISON.filter((p) => p.kind === kind)) {
       const got = profile.captured.includes(x.id), L = LEVELS.find((l) => l.id === x.level);
       const row = el('div', 'pr-row' + (got ? '' : ' no'));
-      const pic = el('div', 'pr-pic', got ? esc(x.name.slice(0, 1)) : '？'); const art = ART.portrait[x.id]; if (got && art) pic.style.backgroundImage = 'url("' + String(art).replace(/["\\]/g, '') + '")';
+      const pic = el('div', 'pr-pic', got ? '' : '？'); const SPR = { '新人冒險者': 'rookie', '冒險者': 'adventurer', '聖騎士': 'paladin', '巡邏兵': 'patrol', '斥候': 'scout', '戰士冒險者': 'warrior', '遊俠冒險者': 'ranger', '雷之英雄': 'thunder' }; if (got && SPR[x.name]) pic.style.backgroundImage = 'url("UNIT/' + SPR[x.name] + '.webp")';
       row.append(pic, el('div', '', '<div class="t">' + (got ? esc(x.name) : '？？？') + '</div><div class="s">' + (got ? '囚禁中　於「' + esc(L ? L.name : '') + '」抓捕' : (x.name === null ? '尚未登場' : '尚未抓捕')) + '</div>'),
         suppCtl(x, got));
       sec.append(row);
@@ -2267,72 +2333,92 @@ function closePrison() { $('#m-prison').hidden = true; $('#hub-title').textConte
 $('#prison-door').onclick = openPrison; $('#pr-x').onclick = closePrison;
 
 /* ---------- 編成（在「能力」的編成標籤）---------- */
-function unitStatList(u) {
-  if (u.kind === 'building') return [['生命', u.hp], ['產出', UNITS[u.spawn].name], ['間隔', u.interval + ' 秒'], ['射程', '—'], ['冷卻', '—']];
-  if (u.kind === 'skill') return [['傷害', u.dmg], ['半徑', u.radius], ['冷卻', u.cd + ' 秒']];
-  return [['生命', u.hp], ['攻擊', u.dmg], ['速度', u.speed], ['射程', u.range || '近戰'], ['冷卻', u.cd + ' 秒']];
-}
-function unlockHint(id) {
-  if (profile.unlocked.includes(id)) return '';
-  const g = unitGate(id), c = UNLOCK_COST[id];
-  return unitAvail(id) ? '已開放解鎖：到「強化」標籤花 ' + c + ' 點' : '通關「' + (g ? g.name : '？') + '」後開放，再到「強化」標籤花 ' + c + ' 點解鎖';
-}
 const LOCK_SVG = '<svg class="lockic" viewBox="0 0 24 24" aria-label="未解鎖"><rect x="5" y="11" width="14" height="10" rx="2" fill="#a095b8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#a095b8" stroke-width="2.5"/></svg>';
+const TEAM_N = 5;
 function saveOrder() { profile.savedAt = Date.now(); writeSlot('auto', profile); }
-function moveSlot(i, d) {
-  const lo = profile.loadout, j = i + d;
-  if (j < 0 || j >= lo.length) return;
-  [lo[i], lo[j]] = [lo[j], lo[i]]; detailId = lo[j]; saveOrder(); renderHub();
+function applyLoadout() { saveOrder(); renderHub(); if (!$('#m-summon').hidden) renderSummon(); }
+function toggleUnit(id) { // 放置／取消
+  if (profile.loadout.includes(id)) profile.loadout = profile.loadout.filter((x) => x !== id);
+  else if (profile.loadout.length >= TEAM_N) { toast('隊伍已滿（' + TEAM_N + ' 格），請先取消一個兵種'); return; }
+  else profile.loadout.push(id);
+  applyLoadout();
 }
+function dropUnit(id, from, to) { // from：來源格（null＝怪物卡）；to：目標格
+  const lo = profile.loadout.slice(), cur = lo.indexOf(id);
+  if (cur >= 0) { // 已在隊伍：換位（目標是空格就移到最後）
+    if (to < lo.length) [lo[cur], lo[to]] = [lo[to], lo[cur]]; else { lo.splice(cur, 1); lo.push(id); }
+  } else if (to < lo.length) lo[to] = id; else lo.push(id);
+  profile.loadout = lo.slice(0, TEAM_N); applyLoadout();
+}
+let drag = null, dragClickBlock = false;
+function dragStart(e, id, from, src) {
+  if (e.button > 0 || drag) return;
+  if (e.pointerType === 'touch' && from == null && !e.target.closest('.uic, .un')) return; // 觸控：卡片其他區域留給捲動
+  if (e.target.closest('.cbtn')) return;
+  drag = { id, from, src, x: e.clientX, y: e.clientY, pid: e.pointerId, ghost: null, over: null };
+}
+function slotAt(x, y) { const t = document.elementFromPoint(x, y); return t && t.closest ? t.closest('#slots .lslot') : null; }
+function dragEnd(commit, e) {
+  const d = drag; if (!d) return; drag = null;
+  if (!d.ghost) return;
+  d.ghost.remove(); d.src.classList.remove('src'); if (d.over) d.over.classList.remove('over');
+  dragClickBlock = true; setTimeout(() => { dragClickBlock = false; }, 60);
+  const t = commit ? slotAt(e.clientX, e.clientY) : null;
+  if (t) { const to = +t.dataset.slot; if (to !== d.from) dropUnit(d.id, d.from, to); }
+}
+window.addEventListener('pointermove', (e) => {
+  if (!drag || e.pointerId !== drag.pid) return;
+  if (!drag.ghost) {
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 7) return;
+    drag.ghost = el('div', 'drag-ghost', icoHtml(drag.id) + esc(UNITS[drag.id].name)); document.body.append(drag.ghost); drag.src.classList.add('src');
+  }
+  e.preventDefault();
+  drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px';
+  const t = slotAt(e.clientX, e.clientY);
+  if (t !== drag.over) { if (drag.over) drag.over.classList.remove('over'); if (t) t.classList.add('over'); drag.over = t; }
+}, { passive: false });
+window.addEventListener('pointerup', (e) => { if (drag && e.pointerId === drag.pid) dragEnd(true, e); });
+window.addEventListener('pointercancel', (e) => { if (drag && e.pointerId === drag.pid) dragEnd(false, e); });
+document.addEventListener('click', (e) => { if (dragClickBlock) { dragClickBlock = false; e.stopPropagation(); e.preventDefault(); } }, true);
+document.addEventListener('dragstart', (e) => { if (e.target && e.target.closest && e.target.closest('#m-summon')) e.preventDefault(); });
 function renderLoadout() {
-  const slotN = Math.min(5, profile.unlocked.length), lo = profile.loadout;
-  $('#load-count').textContent = lo.length + ' / ' + slotN;
+  const lo = profile.loadout;
+  $('#load-count').textContent = lo.length + ' / ' + TEAM_N;
   const sl = $('#slots'); sl.innerHTML = '';
-  for (let i = 0; i < slotN; i++) {
-    const id = lo[i], d = el('div', 'lslot' + (id ? ' full' : ''));
+  for (let i = 0; i < TEAM_N; i++) {
+    const id = lo[i];
+    const d = el(id ? 'button' : 'div', 'lslot' + (id ? ' full' : '')); d.dataset.slot = i;
     if (id) {
-      const L = el('button', 'mv', '◀'); L.type = 'button'; L.setAttribute('aria-label', '往前移'); L.disabled = i === 0; L.onclick = () => moveSlot(i, -1);
-      const R = el('button', 'mv', '▶'); R.type = 'button'; R.setAttribute('aria-label', '往後移'); R.disabled = i === lo.length - 1; R.onclick = () => moveSlot(i, 1);
-      const m = el('button', 'sbody' + (detailId === id ? ' sel' : ''), '<span class="k num">' + (i + 1) + '</span>' + icoHtml(id) + '<span class="sn">' + esc(UNITS[id].name) + '</span>'); m.type = 'button'; m.onclick = () => { detailId = id; renderLoadout(); };
-      d.append(L, m, R);
+      d.type = 'button'; d.dataset.unit = id; d.setAttribute('aria-label', UNITS[id].name + '：點擊下陣');
+      d.innerHTML = '<span class="k num">' + (i + 1) + '</span>' + icoHtml(id) + '<span class="sn">' + esc(UNITS[id].name) + '</span>';
+      d.onclick = () => toggleUnit(id);
+      d.onpointerdown = (e) => dragStart(e, id, i, d);
     } else d.innerHTML = '<span class="k num">' + (i + 1) + '</span><span class="k">空</span>';
     sl.append(d);
   }
   const ro = $('#roster'); ro.innerHTML = '';
-  for (const id of UNIT_ORDER) {
+  if (!UNITS[smSel] || !isMon(smSel)) smSel = lo[0] || UNIT_ORDER[0];
+  for (const id of UNIT_ORDER.filter(isMon)) {
     const u = UNITS[id], open = profile.unlocked.includes(id), inL = lo.includes(id), lv = profile.ulv[id] || 0;
-    const c = el('div', 'ucard lcard' + (detailId === id ? ' sel' : '') + (open ? '' : ' lock')); c.dataset.unit = id; c.tabIndex = 0; c.setAttribute('role', 'button');
+    const c = el('div', 'ucard lcard' + (smSel === id ? ' sel' : '') + (open ? '' : ' lock')); c.dataset.unit = id; c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-pressed', smSel === id);
     c.innerHTML = '<div class="uic" data-art="icon">' + icoHtml(id) + (open ? '' : LOCK_SVG) + '</div><div class="un">' + esc(u.name) + '</div>'
-      + '<div class="um"><span class="chip">' + KIND_NAME[u.kind] + '</span><span class="chip num">' + costText(u) + '</span>' + (open ? '<span class="chip gold num">強化 Lv ' + lv + '</span>' : '<span class="chip">未解鎖</span>') + (inL ? '<span class="chip hot">出戰中</span>' : '') + '</div>'
-      + '<div class="ustats num">' + unitStatList(u).map((x) => '<span>' + x[0] + ' ' + esc(String(x[1])) + '</span>').join('') + '</div>'
-      + '<div class="ud">' + esc(u.desc) + '</div>' + (open ? '' : '<div class="uu">' + esc(unlockHint(id)) + '</div>');
-    const b = el('button', 'btn cbtn' + (open && !inL ? ' primary' : ''), !open ? '未解鎖' : inL ? '下陣' : '出戰'); b.type = 'button'; b.disabled = !open;
-    b.onclick = (e) => {
-      e.stopPropagation(); detailId = id;
-      if (inL) profile.loadout = profile.loadout.filter((x) => x !== id);
-      else if (lo.length >= slotN) { toast('編成已滿（' + slotN + ' 格），請先下陣一個兵種'); renderLoadout(); return; }
-      else profile.loadout.push(id);
-      saveOrder(); renderHub();
-    };
+      + '<div class="um"><span class="chip num">' + costText(u) + '</span>' + (open ? '<span class="chip gold num">Lv ' + lv + '</span>' : '') + (inL ? '<span class="chip hot">出戰中</span>' : '') + '</div>';
+    const a = open ? { primary: !inL, label: inL ? '取消' : '放置', enabled: true, fn: () => toggleUnit(id) } : unitAction(id);
+    const b = el('button', 'btn cbtn' + (a.primary ? ' primary' : ''), esc(a.label)); b.type = 'button'; b.disabled = !a.enabled;
+    b.onclick = (e) => { e.stopPropagation(); smSel = id; if (a.fn) a.fn(); };
     c.append(b);
-    c.onclick = () => { detailId = id; renderLoadout(); };
+    if (open) { c.dataset.drag = '1'; c.onpointerdown = (e) => dragStart(e, id, null, c); }
+    c.onclick = () => selectUnit(id);
     c.onkeydown = (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); c.click(); } };
     ro.append(c);
   }
-  const lockedN = UNIT_ORDER.filter((x) => !profile.unlocked.includes(x)).length;
-  $('#roster-note').textContent = !profile.linaMet ? '' : lockedN ? '還有 ' + lockedN + ' 種兵種尚未解鎖。通關後，在「強化」標籤花升級點解鎖。' : '所有兵種都已解鎖。';
   $('#bank-note').textContent = profile.tpBank ? '事件獎勵：下一場戰鬥開始時獲得科技點數 +' + profile.tpBank : '';
-  renderDetail();
+  renderSide();
 }
-function renderDetail() {
-  if (!UNITS[detailId]) detailId = UNIT_ORDER[0];
-  const u = UNITS[detailId], d = $('#unit-detail'), open = profile.unlocked.includes(detailId), lv = profile.ulv[detailId] || 0;
-  const pos = profile.loadout.indexOf(detailId);
-  d.innerHTML = '<div class="nm">' + icoHtml(detailId) + esc(u.name) + '<span class="chip">' + KIND_NAME[u.kind] + '</span><span class="chip num">' + costText(u) + '</span>'
-    + (open ? '<span class="chip gold num">強化 Lv ' + lv + ' / ' + UNIT_UP_MAX + '</span>' : '<span class="chip">未解鎖</span>') + (pos >= 0 ? '<span class="chip hot">出戰第 ' + (pos + 1) + ' 格</span>' : '') + '</div>'
-    + '<div>' + esc(u.desc) + '</div>'
-    + '<div class="st num">' + unitStatList(u).map((x) => '<span>' + x[0] + ' ' + esc(String(x[1])) + '</span>').join('') + '</div>'
-    + '<div class="fine" style="max-width:none">' + esc(open ? upDesc(detailId) : unlockHint(detailId)) + '</div>';
+function selectUnit(id) { // 只換選取與右側面板，不重建卡片（保留焦點）
+  smSel = id;
+  for (const c of $$('#roster .ucard')) { const on = c.dataset.unit === id; c.classList.toggle('sel', on); c.setAttribute('aria-pressed', on); }
+  renderSide();
 }
 
 /* ---------- 戰鬥 ---------- */
@@ -2349,7 +2435,7 @@ function startBattle() {
   if (!profile.loadout.length || !levelUnlocked(selLevel)) return;
   $('#m-level').hidden = true;
   profile.lastLevel = selLevel;
-  game = new Game(selLevel, profile.loadout.slice(), undefined, { ulv: profile.ulv, perk: profile.perk, sealUnlocked: !!profile.cleared[SEAL.unlockAfter] });
+  game = new Game(selLevel, profile.loadout.concat(skillIds()), undefined, { ulv: profile.ulv, perk: profile.perk, sealLv: profile.sealLv, sealUnlocked: !!profile.cleared[SEAL.unlockAfter] });
   if (profile.tpBank > 0) { // 事件獎勵：併入戰鬥中的科技點數 TP
     const bonus = profile.tpBank; profile.tpBank = 0;
     game.tp = Math.min(5, game.tp + bonus); game.say('事件獎勵：科技點數 +' + bonus);
@@ -2582,25 +2668,25 @@ function showResult() {
     const prev = profile.cleared[L.id];
     profile.cleared[L.id] = { stars: Math.max(prev ? prev.stars : 0, o.stars) };
     const fresh = L.reward.filter((id) => !profile.unlocked.includes(id));
-    if (fresh.length) rewardText = '新兵種開放解鎖：' + fresh.map((id) => UNITS[id].name).join('、') + (profile.linaMet ? '。到「能力」→「強化」花升級點解鎖。' : '。看完這一段劇情之後，就能解鎖。');
+    if (fresh.length) rewardText = (fresh.every((id) => !isMon(id)) ? '新召喚師技能開放解鎖：' : '新兵種開放解鎖：') + fresh.map((id) => UNITS[id].name).join('、') + (profile.linaMet ? '。到「能力」→「' + (fresh.every((id) => !isMon(id)) ? '天賦' : '編隊') + '」花能力點解鎖。' : '。看完這一段劇情之後，就能解鎖。');
     // 莉娜：每場勝利只能對話一次（首次通關 3 點，重打 1 點）；有劇情要演時，由劇情決定能不能再找她
     profile.talkPts = prev ? 1 : 3;
     profile.talkReady = profile.linaMet && !eventTrigger(L.id);
     profile.prisonUsed = []; profile.talkFirst = prev ? -1 : L.id; profile.linaStage = 'ready'; // 新回合；首次通關的劇情若選「獲取能力」，finishEvent 會改成 rested
-    if (profile.talkReady) rewardText += (rewardText ? '　' : '') + '莉娜在等你，到魔王城找她對話可以領升級點。';
+    if (profile.talkReady) rewardText += (rewardText ? '\n' : '') + '莉娜在等你，到魔王城找她對話可以領能力點。';
     const caught = captureFor(L.id); // 同一名只會抓捕一次，重打同一關不會再出現
     sndChain = caught.length > 0;
-    if (caught.length) rewardText += (rewardText ? '　' : '') + '抓捕：' + caught.map((x) => x.name).join('、') + '（已關進監獄，可在魔王城查看名冊）。';
-    if (selLevel + 1 >= LEVELS.length) rewardText += (rewardText ? '　' : '') + '第一章完。試玩版到此結束，感謝遊玩。';
+    if (caught.length) rewardText += (rewardText ? '\n' : '') + '抓捕：' + caught.map((x) => x.name).join('、') + '（已關進監獄，可在魔王城查看名冊）。';
+    if (selLevel + 1 >= LEVELS.length) rewardText += (rewardText ? '\n' : '') + '第一章完。試玩版到此結束，感謝遊玩。';
     sndLock = selLevel + 1 < LEVELS.length && !prev;
-    if (selLevel + 1 < LEVELS.length && !prev) rewardText += (rewardText ? '　' : '') + '「' + LEVELS[selLevel + 1].name + '」已開放。';
-    if (L.id === SEAL.unlockAfter && !prev) rewardText += (rewardText ? '　' : '') + '新技能「魔力封印」已開放：每場戰鬥限用一次。';
+    if (selLevel + 1 < LEVELS.length && !prev) rewardText += (rewardText ? '\n' : '') + '「' + LEVELS[selLevel + 1].name + '」已開放。';
+    if (L.id === SEAL.unlockAfter && !prev) rewardText += (rewardText ? '\n' : '') + '新技能「魔力封印」已開放：每場戰鬥限用一次。';
     profile.savedAt = Date.now(); writeSlot('auto', profile);
   } else if (profile.linaMet) {
     // 失敗（打到結算）：已認識莉娜時，回魔王城找她可領 1 點。放棄／離開戰鬥不會走到這裡。
     // 若有尚未領的勝利點數（例如 3 點）不能被降成 1 點。失敗不給星星、不解鎖、不抓捕、不演事件。
     recordLoss(); roundReset();
-    rewardText = '莉娜在等你，找她恢復可以領升級點。';
+    rewardText = '莉娜在等你，找她恢復可以領能力點。';
     profile.savedAt = Date.now(); writeSlot('auto', profile);
   } else { recordLoss(); roundReset(); profile.savedAt = Date.now(); writeSlot('auto', profile); }
   GameAudio.playSe('gong');
@@ -2608,7 +2694,7 @@ function showResult() {
   if (sndChain) GameAudio.playSe('chain');
   const multi = game.ss.length > 1;
   $('#res-title').textContent = o.win ? (multi ? '冒險者全數被消滅' : '倖存者被消滅了') : (multi ? '冒險者撐過了時間' : '倖存者撐過了時間');
-  $('#res-sub').textContent = o.win ? '「' + L.survivor + '」倒在你的軍團之下。' + '★'.repeat(o.stars) + '（越早解決星數越多）' : '「' + L.survivor + '」活到了最後。換個編成或科技方向再試一次。';
+  $('#res-sub').textContent = o.win ? '「' + L.survivor + '」倒在你的軍團之下。' + '★'.repeat(o.stars) : '「' + L.survivor + '」活到了最後。換個編隊或科技方向再試一次。';
   const stats = [['用時', fmtTime(o.time)], ['手動召喚', o.summons + ' 次'], ['損失怪物', o.lost + ' 隻'], ['造成傷害', o.dmg], [multi ? '最高等級' : '倖存者等級', 'Lv.' + o.lvl]];
   $('#res-stats').innerHTML = stats.map(([k, v]) => '<div class="stat"><small>' + k + '</small><b class="num">' + v + '</b></div>').join('');
   const af = $('#res-after'); af.hidden = !(o.win && L.after); af.textContent = L.after || '';
@@ -2652,11 +2738,29 @@ function eyes(c, m, off, sz, col) {
   c.fillStyle = col;
   for (const sd of [-1, 1]) { c.beginPath(); c.arc(m.x + ex * off + px * sd * sz * 1.4, m.y + ey * off + py * sd * sz * 1.4, sz, 0, 6.283); c.fill(); }
 }
+
+const UNIT_IMG = {};
+for (const id of ['slime','goblin','archer','spider','minotaur','hexer','troll','nest','camp','rookie','adventurer','paladin','patrol','scout','warrior','ranger','thunder','thunder-awake']) { const im = new Image(); im.src = 'UNIT/' + id + '.webp'; UNIT_IMG[id] = im; }
+const SURV_IMG = { '新人冒險者': 'rookie', '冒險者': 'adventurer', '聖騎士': 'paladin', '巡邏兵': 'patrol', '斥候': 'scout', '戰士冒險者': 'warrior', '遊俠冒險者': 'ranger', '雷之英雄': 'thunder' };
+function drawSprite(c, id, x, y, h, face, t, uid, squash) {
+  const im = UNIT_IMG[id];
+  if (!im || !im.complete || !im.naturalWidth) return false;
+  const w = h * im.naturalWidth / im.naturalHeight;
+  const bob = Math.abs(Math.sin(t * 7 + uid)) * h * 0.07;
+  const sq = squash ? 1 + Math.sin(t * 9 + uid) * 0.10 : 1;
+  c.save(); c.translate(x, y - bob);
+  if (Math.cos(face) < 0) c.scale(-1, 1);
+  c.rotate(Math.sin(t * 7 + uid) * 0.04);
+  c.drawImage(im, -w / 2, -h * 0.72 * sq, w / sq, h * sq);
+  c.restore(); return true;
+}
 function drawMon(c, m, t) {
   const u = UNITS[m.type], r = m.r;
   c.fillStyle = 'rgba(0,0,0,.32)'; c.beginPath(); c.ellipse(m.x, m.y + r * 0.7, r * 1.0, r * 0.45, 0, 0, 6.283); c.fill();
   const wob = Math.sin(t * 7 + m.uid) * 0.08;
-  switch (m.type) {
+  const sprH = m.kind === 'building' ? r * 5.2 : Math.max(40, r * 4.6);
+  const sprOk = drawSprite(c, m.type, m.x, m.y + r * 0.8, sprH, m.face, t, m.uid, m.type === 'slime');
+  if (!sprOk) switch (m.type) {
     case 'slime':
       c.fillStyle = u.color; c.beginPath(); c.ellipse(m.x, m.y + 1, r * (1.12 - wob), r * (0.92 + wob), 0, 0, 6.283); c.fill();
       c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(m.x - r * 0.3, m.y - r * 0.4, r * 0.3, r * 0.18, -0.5, 0, 6.283); c.fill();
@@ -2725,9 +2829,11 @@ function drawSurvivor(c, s, L, t, bar) {
     c.save(); c.strokeStyle = '#c58cff'; c.lineWidth = 2.5; c.setLineDash([5, 4]); c.lineDashOffset = -t * 30; c.beginPath(); c.arc(s.x, s.y, 20, 0, 6.283); c.stroke(); c.setLineDash([]);
     c.fillStyle = 'rgba(40,16,64,.85)'; c.fillRect(s.x - 17, s.y - 40, 34, 14); c.fillStyle = '#e6d0ff'; c.font = '700 11px sans-serif'; c.textAlign = 'center'; c.fillText('封印 ' + s.seal.toFixed(1), s.x, s.y - 29); c.restore();
   }
-  c.fillStyle = s.hurt > 0 ? '#ffffff' : col; c.beginPath(); c.arc(s.x, s.y, 11, 0, 6.283); c.fill();
-  c.fillStyle = '#3a2a1e'; c.beginPath(); c.arc(s.x + Math.cos(s.face) * 3, s.y + Math.sin(s.face) * 3, 6, 0, 6.283); c.fill();
-  c.fillStyle = '#ffe9c0'; c.beginPath(); c.arc(s.x + Math.cos(s.face) * 4, s.y + Math.sin(s.face) * 4, 4, 0, 6.283); c.fill();
+  if (!drawSprite(c, (s.awakened && s.name === '雷之英雄' ? 'thunder-awake' : SURV_IMG[s.name]) || 'adventurer', s.x, s.y + 12, s.name === '雷之英雄' ? 64 : 54, s.face, t, s.idx * 7 + 3, false)) {
+    c.fillStyle = s.hurt > 0 ? '#ffffff' : col; c.beginPath(); c.arc(s.x, s.y, 11, 0, 6.283); c.fill();
+    c.fillStyle = '#3a2a1e'; c.beginPath(); c.arc(s.x + Math.cos(s.face) * 3, s.y + Math.sin(s.face) * 3, 6, 0, 6.283); c.fill();
+    c.fillStyle = '#ffe9c0'; c.beginPath(); c.arc(s.x + Math.cos(s.face) * 4, s.y + Math.sin(s.face) * 4, 4, 0, 6.283); c.fill();
+  } else if (s.hurt > 0) { c.fillStyle = 'rgba(255,255,255,.45)'; c.beginPath(); c.arc(s.x, s.y, 16, 0, 6.283); c.fill(); }
   const lx = s.x + Math.cos(s.face + 1.9) * 15, ly = s.y + Math.sin(s.face + 1.9) * 15;
   c.fillStyle = '#ffd98a'; c.beginPath(); c.arc(lx, ly, 3.6 + Math.sin(t * 6) * 0.5, 0, 6.283); c.fill();
   if (s.stun > 0) { c.fillStyle = '#b58cff'; c.font = '12px sans-serif'; c.textAlign = 'center'; c.fillText('✦ ✦', s.x, s.y - 20); }
@@ -2833,13 +2939,14 @@ $('#hub-story').onclick = () => openRecap();
 $('#m-save-x').onclick = () => { $('#m-save').hidden = true; };
 $('#recap-x').onclick = () => { $('#m-recap').hidden = true; };
 $('#t-x').onclick = () => closeTech();
-$('#hub-save').onclick = () => openSaveModal('save');
+$('#set-save').onclick = () => { $('#m-settings').hidden = true; openSaveModal('save'); };
+$('#set-load').onclick = () => { $('#m-settings').hidden = true; openSaveModal('load'); };
 $('#btn-load').onclick = () => openSaveModal('load');
-$('#btn-settings').onclick = $('#hub-settings').onclick = () => openSettings();
+$('#btn-settings').onclick = () => openSettings(false); $('#hub-settings').onclick = () => openSettings(true);
 $('#btn-credits').onclick = $('#hub-credits').onclick = () => { $('#m-credits').hidden = false; $('#credits-x').focus(); };
 $('#credits-x').onclick = () => { $('#m-credits').hidden = true; };
 $('#set-x').onclick = () => { $('#m-settings').hidden = true; };
-$('#hub-back').onclick = () => { if (profileHasProgress(profile)) { profile.savedAt = Date.now(); writeSlot('auto', profile); } resetSession(); show('title'); }; // 回到標題不會刪存檔
+$('#set-title').onclick = () => askConfirm('回到標題？目前進度會自動存檔。', () => { $('#m-settings').hidden = true; if (profileHasProgress(profile)) { profile.savedAt = Date.now(); writeSlot('auto', profile); } resetSession(); show('title'); });
 /* 出擊：新手關第一次出擊先演第五幕，再進戰鬥；重打序章或舊存檔不再演 */
 const PRE_EVENTS = { 0: 'EV_TUTORIAL_PRE', 1: 'EV_CH1_01_PRE', 2: 'EV_CH1_02_PRE', 3: 'EV_CH1_03_PRE', 4: 'EV_CH1_04_PRE', 5: 'EV_CH1_05_PRE' };
 function launchLevel() {
@@ -2958,12 +3065,12 @@ const CHARS = {
   CH_SUMMONER: { name: '魔物召喚師' },
   CH_LINA: { name: '莉娜' },
   CH_ADV_00: { name: '新人冒險者' },
-  CH_ADV_01: { name: '見習獵人' },
+  CH_ADV_01: { name: '冒險者' },
   CH_ADV_02: { name: '聖騎士' },
   CH_ADV_03A: { name: '巡邏兵' },
   CH_ADV_03B: { name: '斥候' },
-  CH_ADV_04A: { name: '近戰戰士' },
-  CH_ADV_04B: { name: '遠程弓手' },
+  CH_ADV_04A: { name: '戰士冒險者' },
+  CH_ADV_04B: { name: '遊俠冒險者' },
   CH_HERO_01: { name: '艾蕾諾' },
   CH_NPC_01: { name: "魔兵Ａ" },
   CH_NPC_02: { name: "銀甲冒險者" },
@@ -2978,7 +3085,7 @@ const CHARS = {
   CH_NPC_11: { name: "公會評審" },
 };
 /* 事件資料欄位：title、charaId、paragraphs、image、rewardTp（開戰科技點）
-   新增（皆可省略）：rewardPoints 升級點、setFlags（目前只有 'linaMet'）、talk（'consume' = 這一場不能再找莉娜）、
+   新增（皆可省略）：rewardPoints 能力點、setFlags（目前只有 'linaMet'）、talk（'consume' = 這一場不能再找莉娜）、
    choice { prompt, options:[{ id, label, paragraphs, rewardPoints, bond, drained, talk }] }：劇情結尾的選擇，選項各自有後續段落與效果。 */
 const FINAL_LINE = '後續關卡與更多劇情，請等待正式版。';
 const EVENTS = {
@@ -6484,7 +6591,7 @@ function renderEventArt() {
 function evGain(c) {
   const o = c.chosen, parts = [];
   const pts = c.ev.rewardPoints + (o ? o.rewardPoints : 0);
-  if (pts > 0) parts.push('升級點 +' + pts);
+  if (pts > 0) parts.push('能力點 +' + pts);
   if (c.ev.rewardTp > 0) parts.push('科技點數 +' + c.ev.rewardTp + '（下一場戰鬥開始時加入）');
   if (o && o.bond > 0) parts.push('莉娜好感 +' + o.bond);
   return parts.length ? '獲得：' + parts.join('　') : '';
@@ -6620,13 +6727,13 @@ function setOutfit(id) { // 換裝：存檔記住；之後魔王城的莉娜立�
 }
 function linaYes() { // 領點規則不變：每場勝利一次（首次通關 3 點，重打 1 點；有劇情時由劇情決定）
   const c = npcCtx; if (!c || !profile.talkReady) return;
-  const n = linaPts(profile.bond); // 依補點前好感度給點，給點後才漲好感度
+  const n = profile.linaGiven ? linaPts(profile.bond) : LINA_FIRST_PTS; profile.linaGiven = true; // 依補點前好感度給點，給點後才漲好感度
   profile.points = Math.min(999, profile.points + n); profile.talkReady = false; profile.linaStage = 'done'; GameAudio.playSe('gem');
   let up = 1; if (profile.talkFirst >= 0 && !profile.bondFirst.includes(profile.talkFirst)) { up = 2; profile.bondFirst.push(profile.talkFirst); } // 某關首次通關後改找莉娜 +2（每關一次），其餘 +1
   profile.talkFirst = -1; profile.bond = Math.min(10, profile.bond + up);
-  c.stage = 'done'; c.say = linaCur.reply; c.gain = '獲得升級點 +' + n + '　系統：後續對話與劇情將於正式版開放。'; linaCur = null;
+  c.stage = 'done'; c.say = linaCur.reply; c.gain = '獲得能力點 +' + n + '　系統：後續對話與劇情將於正式版開放。'; linaCur = null;
   if (profile.cleared[1] && profile.lossCount >= 2 && !profile.prisonOpen) { // 通關第一關後累計打輸兩次，補完點後莉娜主動提議，只觸發一次
-    profile.prisonOpen = true; c.next = { say: '「要不要從俘虜那邊補充能力？」', gain: '系統：已開放俘虜區域。到「監獄」點選已抓捕的俘虜，每名每回合可補充 1 點。' };
+    profile.prisonOpen = true; c.next = { say: '「要不要從俘虜那邊補充能力？」', gain: '系統：已開放俘虜區域。到「監獄」點選已抓捕的俘虜，每名每回合可補充 1 次（冒險者 2 點、五大英雄 3 點）。' };
   }
   profile.savedAt = Date.now(); writeSlot('auto', profile);
   renderHub(); renderNpc();
@@ -6634,57 +6741,120 @@ function linaYes() { // 領點規則不變：每場勝利一次（首次通關 3
 $('#ev-skip').addEventListener('click', () => { if (npcCtx && !eventOpen) closeNpc(); });
 
 /* ---------- 能力（編成＋強化）---------- */
-let smTab = 'load';
-function openSummon() { renderSummon(); $('#m-summon').hidden = false; }
-function closeSummon() { $('#m-summon').hidden = true; renderHub(); if (atut) renderAtut(); }
+let smTab = 'load', smSel = null, smTal = null;
+function openSummon() { smTal = null; smSel = profile.loadout[0] || null; renderSummon(); $('#m-summon').hidden = false; $('#sm-body').scrollTop = 0; }
+function closeSummon() { dragEnd(false); $('#m-summon').hidden = true; renderHub(); if (atut) renderAtut(); }
 function spend(n) { GameAudio.playSe('gem'); profile.points -= n; profile.savedAt = Date.now(); writeSlot('auto', profile); renderSummon(); renderHub(); }
-function ucard(list, o) {
-  const c = el('div', 'ucard' + (o.lock ? ' lock' : ''));
-  c.innerHTML = '<div class="uic" data-art="icon">' + o.icon + '</div><div class="un">' + esc(o.name) + '</div><div class="um">' + o.chips + '</div><div class="ud">' + esc(o.desc) + '</div>';
-  const b = el('button', 'btn cbtn' + (o.primary ? ' primary' : ''), esc(o.label)); b.type = 'button'; b.disabled = !o.enabled; if (o.fn) b.onclick = o.fn;
-  c.append(b); list.append(c); return c;
-}
-function renderSummon() {
-  $('#sm-pts').textContent = '升級點 ' + profile.points;
-  $('#sm-tab-l').classList.toggle('on', smTab === 'load'); $('#sm-tab-p').classList.toggle('on', smTab === 'up');
-  $('#sm-pane-load').hidden = smTab !== 'load'; $('#sm-pane-up').hidden = smTab !== 'up';
-  if (smTab === 'load') { renderLoadout(); return; }
-  const list = $('#sm-list'), perks = $('#sm-perks'); list.innerHTML = ''; perks.innerHTML = '';
-  for (const id of UNIT_ORDER) {
-    const u = UNITS[id], open = profile.unlocked.includes(id), lv = profile.ulv[id] || 0, kc = '<span class="chip">' + KIND_NAME[u.kind] + '</span>';
-    const base = { icon: icoHtml(id), name: u.name };
-    if (open) {
-      const maxed = lv >= UNIT_UP_MAX, cost = maxed ? 0 : upCost(id, lv);
-      ucard(list, { ...base, chips: kc + '<span class="chip gold num">Lv ' + lv + ' / ' + UNIT_UP_MAX + '</span>', desc: upDesc(id), primary: !maxed,
-        label: maxed ? '已滿級' : '強化　' + cost + ' 點', enabled: !maxed && profile.points >= cost, fn: () => { profile.ulv[id] = lv + 1; spend(cost); toast(u.name + ' 強化到 Lv ' + (lv + 1)); } });
-    } else if (unitAvail(id)) {
-      const cost = UNLOCK_COST[id];
-      ucard(list, { ...base, chips: kc + '<span class="chip">未解鎖</span>', desc: u.desc, primary: true, label: '解鎖　' + cost + ' 點', enabled: profile.points >= cost,
-        fn: () => { profile.unlocked.push(id); if (profile.loadout.length < 5) profile.loadout.push(id); spend(cost); toast('解鎖：' + u.name + '（已加入編成）'); } });
-    } else {
-      const g = unitGate(id);
-      ucard(list, { ...base, chips: kc + '<span class="chip">未開放</span>', desc: '通關「' + (g ? g.name : '？') + '」後開放解鎖。', lock: true, label: '未開放', enabled: false });
-    }
+/* 兵種／隕石的強化或解鎖按鈕設定（卡片與能力值面板共用） */
+function unitAction(id) {
+  const u = UNITS[id], open = profile.unlocked.includes(id), lv = profile.ulv[id] || 0;
+  if (open) {
+    const maxed = lv >= UNIT_UP_MAX, cost = maxed ? 0 : upCost(id, lv);
+    return { primary: !maxed, label: maxed ? '已滿級' : '強化　' + cost + ' 點', enabled: !maxed && profile.points >= cost, fn: () => { profile.ulv[id] = lv + 1; spend(cost); toast(u.name + ' 強化到 Lv ' + (lv + 1)); } };
   }
+  if (unitAvail(id)) {
+    const cost = UNLOCK_COST[id];
+    return { primary: true, label: '解鎖　' + cost + ' 點', enabled: profile.points >= cost, fn: () => {
+      profile.unlocked.push(id); const join = isMon(id) && profile.loadout.length < TEAM_N; if (join) profile.loadout.push(id);
+      spend(cost); toast('解鎖：' + u.name + (join ? '（已加入隊伍）' : '')); } };
+  }
+  return { primary: false, label: '未開放', enabled: false };
+}
+function sealAction() {
+  const lv = profile.sealLv || 0, open = !!profile.cleared[SEAL.unlockAfter], maxed = lv >= SEAL.maxLv, cost = maxed ? 0 : SEAL.cost[lv];
+  if (!open) return { primary: false, label: '未開放', enabled: false };
+  return { primary: !maxed, label: maxed ? '已滿級' : '強化　' + cost + ' 點', enabled: !maxed && profile.points >= cost, fn: () => { profile.sealLv = lv + 1; spend(cost); toast('魔力封印 強化到 Lv ' + (lv + 1)); } };
+}
+const sealSec = (lv) => SEAL.dur + SEAL.perLv * lv;
+/* 能力值面板：兩頁右側預覽共用（編隊的兵種、天賦的隕石） */
+function unitSheet(id) {
+  const u = UNITS[id], open = profile.unlocked.includes(id), lv = profile.ulv[id] || 0, next = open && lv < UNIT_UP_MAX;
+  const num = (v) => String(Math.round(v * 10) / 10);
+  const row = (k, at) => { const a = at(lv), b = next ? at(lv + 1) : a; return [k, esc(a) + (b !== a ? ' <span class="nx">→ ' + esc(b) + '</span>' : '')]; };
+  let rows;
+  if (u.kind === 'skill') rows = [row('傷害', (l) => num(u.dmg * (1 + UNIT_UP.skillDmg * l))), row('半徑', (l) => num(u.radius * (1 + UNIT_UP.radius * l))), ['冷卻', u.cd + ' 秒'], ['費用', costText(u)]];
+  else {
+    const hp = row('生命', (l) => num(u.hp * (1 + upBonus(id, l, 'hp'))));
+    if (u.kind === 'building') rows = [hp, ['攻擊', '不直接攻擊（產出' + esc(UNITS[u.spawn].name) + '）'], row('攻速', (l) => '每 ' + num(u.interval * (1 - UNIT_UP.interval * l)) + ' 秒產出 1 隻'), ['移速', '不移動'], ['費用', costText(u)]];
+    else rows = [hp, row('攻擊', (l) => num(u.dmg * (1 + upBonus(id, l, 'dmg')))), ['攻速', '每 ' + u.atkCd + ' 秒 1 次'], ['移速', String(u.speed)], ['費用', costText(u)]];
+  }
+  rows.push(['技能說明', esc(u.desc)]);
+  const art = ART.unit && ART.unit[id];
+  const pic = el('div', 'ud-pic', art ? '' : icoHtml(id)); pic.dataset.art = 'icon';
+  if (art) pic.style.backgroundImage = 'url("' + String(art).replace(/["\\]/g, '') + '")';
+  const name = esc(u.name), level = open ? '<span class="chip gold num">Lv ' + lv + ' / ' + UNIT_UP_MAX + '</span>' : '';
+  const stats = el('dl', 'ud-stats num', rows.map((r) => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join(''));
+  const a = unitAction(id), btn = el('button', 'btn cbtn' + (a.primary ? ' primary' : ''), esc(a.label)); btn.type = 'button'; btn.id = 'ud-up'; btn.disabled = !a.enabled; if (a.fn) btn.onclick = a.fn;
+  return { pic, name, level, stats, btn };
+}
+function renderSide() {
+  const box = $('#sm-side'); box.innerHTML = '';
+  const v = unitSheet(smSel);
+  box.append(v.pic, el('div', 'ud-name', v.name + v.level), v.stats, v.btn);
+}
+/* 天賦頁項目：召喚師技能（隕石、封印）＋軍團強化 */
+function talentItems() {
+  const items = [];
+  for (const id of UNIT_ORDER.filter((x) => !isMon(x))) {
+    const open = profile.unlocked.includes(id);
+    items.push({ key: id, group: 'skill', icon: icoHtml(id), name: UNITS[id].name, locked: !open && !unitAvail(id), level: open ? 'Lv ' + (profile.ulv[id] || 0) + ' / ' + UNIT_UP_MAX : '' });
+  }
+  const slv = profile.sealLv || 0, sOpen = !!profile.cleared[SEAL.unlockAfter];
+  items.push({ key: 'seal', group: 'skill', icon: '<img class="ico-img" src="UNIT/seal.webp" alt="" draggable="false">', name: '魔力封印', locked: !sOpen, level: sOpen ? 'Lv ' + slv + ' / ' + SEAL.maxLv : '',
+    desc: '封印一名冒險者 ' + sealSec(slv) + ' 秒' + (slv < SEAL.maxLv ? '（下一級 ' + sealSec(slv + 1) + ' 秒）' : '') + '，每場限用 ' + SEAL.uses + ' 次。BOSS 戰時間減半。', action: sealAction });
   for (const pk of PERKS) {
     const lv = profile.perk[pk.id] || 0, maxed = lv >= pk.max, cost = maxed ? 0 : pk.cost[lv];
-    ucard(perks, { icon: '<span class="ico elite" style="--c:#e6c15a"></span>', name: pk.name, chips: '<span class="chip">軍團強化</span><span class="chip gold num">Lv ' + lv + ' / ' + pk.max + '</span>', desc: pk.desc + '（每級）', primary: !maxed,
-      label: maxed ? '已滿級' : '強化　' + cost + ' 點', enabled: !maxed && profile.points >= cost, fn: () => { profile.perk[pk.id] = lv + 1; spend(cost); toast(pk.name + ' 強化到 Lv ' + (lv + 1)); } });
+    items.push({ key: pk.id, group: 'perk', icon: '<img class="ico-img" src="UNIT/perk-' + pk.id + '.webp" alt="" draggable="false">', name: pk.name, locked: false, level: 'Lv ' + lv + ' / ' + pk.max, desc: pk.desc + '（每級）',
+      action: () => ({ primary: !maxed, label: maxed ? '已滿級' : '強化　' + cost + ' 點', enabled: !maxed && profile.points >= cost, fn: () => { profile.perk[pk.id] = lv + 1; spend(cost); toast(pk.name + ' 強化到 Lv ' + (lv + 1)); } }) });
   }
-  $('#sm-note').textContent = '強化只影響之後召喚的怪物。戰鬥中的科技樹（T）照舊，用戰鬥內的科技點數升級。軍團強化在每場戰鬥開始時生效。圖示為色塊佔位。';
+  return items;
+}
+function renderTalent() {
+  const items = talentItems();
+  if (!items.some((x) => x.key === smTal)) smTal = (items.find((x) => !x.locked) || items[0]).key;
+  const boxes = { skill: $('#sm-skills'), perk: $('#sm-perks') }; boxes.skill.innerHTML = ''; boxes.perk.innerHTML = '';
+  for (const it of items) {
+    const c = el('button', 'ucard' + (it.locked ? ' lock' : '') + (smTal === it.key ? ' sel' : ''), '<div class="uic" data-art="icon">' + it.icon + '</div><div class="un">' + esc(it.name) + '</div><div class="um"><span class="chip' + (it.locked ? '' : ' gold') + ' num">' + (it.locked ? '未開放' : it.level || '未解鎖') + '</span></div>');
+    c.type = 'button'; c.dataset.key = it.key; c.setAttribute('aria-pressed', smTal === it.key); c.onclick = () => selectTalent(it.key);
+    boxes[it.group].append(c);
+  }
+  renderTalentSide(items);
+}
+function selectTalent(key) { // 只換選取框與右側預覽
+  smTal = key;
+  for (const c of $$('#sm-pane-talent .ucard')) { const on = c.dataset.key === key; c.classList.toggle('sel', on); c.setAttribute('aria-pressed', on); }
+  renderTalentSide(talentItems());
+}
+function renderTalentSide(items) {
+  const it = items.find((x) => x.key === smTal), box = $('#sm-tside'); box.innerHTML = '';
+  if (UNITS[it.key] && !it.locked) { const v = unitSheet(it.key); box.append(v.pic, el('div', 'ud-name', v.name + v.level), v.stats, v.btn); return; }
+  const pic = el('div', 'ud-pic', it.icon); pic.dataset.art = 'icon';
+  box.append(pic, el('div', 'ud-name', esc(it.name) + (!it.locked && it.level ? '<span class="chip gold num">' + it.level + '</span>' : '')));
+  if (!it.locked) box.append(el('div', 'ud-desc', esc(it.desc)));
+  const a = it.locked ? { label: '未開放', enabled: false } : it.action();
+  const b = el('button', 'btn cbtn' + (a.primary ? ' primary' : ''), esc(a.label)); b.type = 'button'; b.id = 'tal-up'; b.disabled = !a.enabled; if (a.fn) b.onclick = a.fn;
+  box.append(b);
+}
+function renderSummon() {
+  $('#sm-pts').textContent = '能力點 ' + profile.points;
+  const tabs = { load: ['#sm-tab-l', '#sm-pane-load'], talent: ['#sm-tab-t', '#sm-pane-talent'] };
+  for (const [k, [t, p]] of Object.entries(tabs)) { $(t).classList.toggle('on', smTab === k); $(p).hidden = smTab !== k; }
+  if (smTab === 'load') { $('#sm-tside').innerHTML = ''; renderLoadout(); return; }
+  $('#sm-side').innerHTML = ''; renderTalent();
 }
 $('#hub-summon').onclick = openSummon;
 $('#sm-x').onclick = closeSummon;
-$('#sm-tab-l').onclick = () => { smTab = 'load'; renderSummon(); };
-$('#sm-tab-p').onclick = () => { smTab = 'up'; renderSummon(); };
+const setSmTab = (t) => { smTab = t; renderSummon(); $('#sm-body').scrollTop = 0; };
+$('#sm-tab-l').onclick = () => setSmTab('load');
+$('#sm-tab-t').onclick = () => setSmTab('talent');
 
 /* ---------- 能力教學（魔王城，第一次自動出現一次）---------- */
 const ATUT = [
-  { t: '升級點從哪來', b: '升級點有兩個來源：每打完一關，回魔王城找莉娜對話；或在劇情事件裡，選擇從冒險者身上奪取力量。兩者擇一，同一場只能拿其中一種。' },
-  { t: '兩個分頁', b: '「能力」畫面有「編成」和「強化」兩個分頁。按下方按鈕可以直接打開看看。', tab: 'load', open: '打開能力畫面' },
-  { t: '編成', b: '決定出戰的怪物、用 ◀ ▶ 調整順序，也可以點怪物查看數值與介紹。', tab: 'load', open: '看編成分頁' },
-  { t: '強化', b: '花升級點可以解鎖新怪物、提升怪物等級，也能購買軍團升級。', tab: 'up', open: '看強化分頁' },
-  { t: '還沒開放的怪物', b: '被鎖住的怪物要先通關對應的關卡才會開放，之後再花升級點解鎖。準備好了，就回大地圖打第一關吧。' },
+  { t: '能力點從哪來', b: '能力點有兩個來源：每打完一關，回魔王城找莉娜對話；或在劇情事件裡，選擇從冒險者身上奪取力量。兩者擇一，同一場只能拿其中一種。' },
+  { t: '能力畫面', b: '「能力」畫面分成「隊伍」的編隊，以及「強化」的天賦。按下方按鈕可以直接打開看看。', tab: 'load', open: '打開能力畫面' },
+  { t: '編隊', b: '把怪物卡拖進隊伍格決定出戰順序，點格子上的怪物可下陣；點怪物卡可在右側查看能力值、解鎖與強化。', tab: 'load', open: '看編隊頁' },
+  { t: '天賦', b: '花能力點在「天賦」解鎖與強化召喚師技能，以及軍團強化。', tab: 'talent', open: '看天賦頁' },
+  { t: '還沒開放的怪物', b: '被鎖住的怪物要先通關對應的關卡才會開放，之後再花能力點解鎖。準備好了，就回大地圖打第一關吧。' },
 ];
 let atut = null;
 function maybeAbilityTut() { if (profile.linaMet && !profile.abilityTutSeen && !atut) startAtut(); }
@@ -6743,6 +6913,7 @@ async function openRecap() {
   $('#m-recap').hidden = false;
 }
 
+new MutationObserver(() => fitStage()).observe($('#m-summon'), { attributes: true, attributeFilter: ['hidden'] });
 fitStage();
 initTitleBg();
 show('title');
