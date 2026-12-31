@@ -563,7 +563,7 @@ body:has(#m-summon:not([hidden])) #toast { bottom: auto; top: 10px; pointer-even
     <div class="title-inner">
       <p class="eyebrow" style="letter-spacing:.18em;padding-left:.18em">被五大英雄欺負八年的我加入魔族</p>
       <h1>召喚師！靠<span class="rv">OO</span>不斷變強！</h1>
-      <p class="lede">這一次，被燈光吸引過去的是你的軍團。召喚怪物，把唯一的倖存者逼到時間盡頭之前。</p>
+      <p class="lede">地圖境內怪物軍團無處不在，去召喚吧！報復那群自視甚高的冒險者們。</p>
       <div class="menu">
         <button class="btn primary" id="btn-continue" type="button">繼續遊戲</button>
         <button class="btn" id="btn-new" type="button">新遊戲</button>
@@ -639,7 +639,7 @@ body:has(#m-summon:not([hidden])) #toast { bottom: auto; top: 10px; pointer-even
       <div class="vrow"><label for="vol-master">主音量</label><input type="range" id="vol-master" min="0" max="100" step="1"><output class="num" id="vol-master-o"></output></div>
       <div class="vrow"><label for="vol-bgm">BGM</label><input type="range" id="vol-bgm" min="0" max="100" step="1"><output class="num" id="vol-bgm-o"></output></div>
       <div class="vrow"><label for="vol-se">音效</label><input type="range" id="vol-se" min="0" max="100" step="1"><output class="num" id="vol-se-o"></output></div>
-      <p class="fine" style="max-width:none">主音量同時影響 BGM 與音效。右上角的喇叭鈕可以一鍵靜音。</p>
+      <p class="fine" style="max-width:none">主音量同時影響 BGM 與音效，右上角的喇叭鈕可以一鍵靜音。</p>
       <h3>畫面</h3>
       <div class="vrow"><label>畫面大小</label>
         <div class="seg" role="radiogroup" aria-label="畫面大小">
@@ -742,7 +742,7 @@ body:has(#m-summon:not([hidden])) #toast { bottom: auto; top: 10px; pointer-even
   <div class="box bh-m" role="dialog" aria-modal="true" aria-labelledby="m-recap-t">
     <div class="mh"><h2 id="m-recap-t">劇情回顧</h2><button class="btn x" id="recap-x" type="button" aria-label="關閉">✕</button></div>
     <div class="mb"><div id="recap-list" style="display:grid;gap:8px"></div>
-    <p class="fine" style="max-width:none">通關後看過的事件會在這裡解鎖，可以重看。重看不會再發放獎勵。</p></div>
+    <p class="fine" style="max-width:none">通關後看過的事件會在這裡解鎖，可以重看，重看不會再發放獎勵。</p></div>
   </div>
 </div>
 
@@ -753,9 +753,9 @@ body:has(#m-summon:not([hidden])) #toast { bottom: auto; top: 10px; pointer-even
     <div class="mb">
     <ol class="tut-steps">
       <li><b>召喚</b>先點下方的卡片（或按數字鍵），再點擊戰場，怪物會自己追向冒險者。</li>
-      <li><b>黑暗能量 DE</b>召喚要消耗 DE，DE 會隨時間慢慢回復。不夠時，等它回復再召喚。</li>
-      <li><b>別急著送死</b>每隻怪物倒下，冒險者就會得到經驗並升級。別一隻一隻餵，先聚集一批再一起上。</li>
-      <li><b>集結令</b>按 Q（或點「集結令」卡片）再點戰場，所有怪物會先聚到那個位置。免費，但有冷卻。適合先集合再突擊。</li>
+      <li><b>黑暗能量 DE</b>召喚要消耗 DE，DE 會隨時間慢慢回復，不夠時，等它回復再召喚。</li>
+      <li><b>別著急送死</b>怪物倒下會成為冒險者的經驗值，別一隻一隻餵，先聚集一批再一起上。</li>
+      <li><b>集結令</b>按 Q（或點「集結令」卡片）再點戰場，所有怪物會先聚到那個位置，免費，但有冷卻時間，適合先集合再突擊。</li>
       <li><b>科技點數</b>每 8 秒得到 1 點科技點數 TP，按 T 開啟科技樹，讓怪物變得更強。</li>
       <li><b>目標</b>在時間結束前打倒冒險者，越早打倒星數越高。</li>
     </ol></div>
@@ -785,7 +785,7 @@ body:has(#m-summon:not([hidden])) #toast { bottom: auto; top: 10px; pointer-even
       <div class="mh-r"><span class="fine">每 8 秒 +1 點，最多存 5 點</span><div class="pips" id="t-pips"></div><button class="btn x" id="t-x" type="button" aria-label="回到戰場">✕</button></div>
     </div>
     <div class="mb">
-      <p class="fine" style="max-width:none" id="t-note">部分科技需要累積手動召喚的數量才會開放。建築自動產出的怪物不計入。科技面板開啟時戰鬥暫停。</p>
+      <p class="fine" style="max-width:none" id="t-note">部分科技需要累積手動召喚的數量才會開放，建築自動產出的怪物不計入，科技面板開啟時戰鬥暫停。</p>
       <div class="tech-grid" id="t-grid"></div>
     </div>
   </div>
@@ -877,16 +877,16 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
 const UNITS = {
-  slime:    { id: 'slime', name: '史萊姆', xp: 0.5, kind: 'grunt', cost: 8, cd: 0.35, hp: 34, dmg: 4, speed: 52, r: 9, atkCd: 0.8, ai: 'chase', color: '#7fd18b', desc: '便宜、數量多。負責圍堵與消耗。' },
+  slime:    { id: 'slime', name: '史萊姆', xp: 0.5, kind: 'grunt', cost: 8, cd: 0.35, hp: 34, dmg: 4, speed: 52, r: 9, atkCd: 0.8, ai: 'chase', color: '#7fd18b', desc: '便宜、數量多，負責圍堵與消耗。' },
   goblin:   { id: 'goblin', name: '哥布林', xp: 0.7, kind: 'grunt', cost: 12, cd: 0.5, hp: 42, dmg: 7, speed: 76, r: 9, atkCd: 0.7, ai: 'chase', color: '#b5c04a', desc: '速度較快的近戰雜兵，會從側面包抄。' },
   archer:   { id: 'archer', name: '骷髏弓手', xp: 0.8, kind: 'grunt', cost: 16, cd: 0.6, hp: 64, dmg: 6, speed: 58, r: 9, atkCd: 1.1, range: 200, ai: 'shoot', color: '#e3dccb', desc: '遠程騷擾，讓倖存者無法安心撿東西。' },
   spider:   { id: 'spider', name: '毒蝕蜘蛛', xp: 0.8, kind: 'grunt', cost: 15, cd: 0.6, hp: 30, dmg: 4, speed: 94, r: 8, atkCd: 0.9, ai: 'chase', poison: true, color: '#a45ad6', desc: '移動極快，攻擊附帶中毒。' },
   minotaur: { id: 'minotaur', name: '牛頭怪', kind: 'elite', cost: 42, cd: 3, hp: 280, dmg: 20, speed: 46, r: 15, atkCd: 1.2, ai: 'charge', color: '#c0764a', desc: '每隔幾秒向倖存者衝鋒，撞擊造成重創。' },
   hexer:    { id: 'hexer', name: '暗影術士', kind: 'elite', cost: 38, cd: 3, hp: 120, dmg: 9, speed: 50, r: 11, atkCd: 1.6, range: 175, ai: 'curse', color: '#7a76e0', desc: '遠程詛咒，命中後使倖存者減速。' },
-  troll:    { id: 'troll', name: '深淵巨魔', kind: 'boss', rage: 60, cd: 10, hp: 1200, dmg: 38, speed: 36, r: 24, atkCd: 1.7, ai: 'slam', color: '#4f9c94', desc: '高血量 Boss，重拳造成範圍傷害。消耗怒氣。' },
-  nest:     { id: 'nest', name: '史萊姆巢穴', xp: 10, kind: 'building', cost: 70, cd: 2, hp: 260, r: 17, spawn: 'slime', interval: 3, color: '#58b08a', desc: '建造後每隔幾秒自動產出史萊姆，產出不再消耗 DE。建造費是唯一成本。' },
-  camp:     { id: 'camp', name: '哥布林營地', xp: 12, kind: 'building', cost: 115, cd: 2, hp: 340, r: 19, spawn: 'goblin', interval: 4.2, color: '#c9a24d', desc: '建造後每隔幾秒自動產出哥布林，產出不再消耗 DE。建造費是唯一成本。' },
-  meteor:   { id: 'meteor', name: '隕石天災', kind: 'skill', rage: 45, cd: 8, dmg: 110, radius: 72, color: '#ff7a45', desc: '指定地點，0.9 秒後落下隕石。消耗怒氣。' },
+  troll:    { id: 'troll', name: '深淵巨魔', kind: 'boss', rage: 60, cd: 10, hp: 1200, dmg: 38, speed: 36, r: 24, atkCd: 1.7, ai: 'slam', color: '#4f9c94', desc: '高血量 Boss，重拳造成範圍傷害，消耗怒氣。' },
+  nest:     { id: 'nest', name: '史萊姆巢穴', xp: 10, kind: 'building', cost: 70, cd: 2, hp: 260, r: 17, spawn: 'slime', interval: 3, color: '#58b08a', desc: '建造後每隔幾秒自動產出史萊姆，產出不再消耗 DE，建造費是唯一成本。' },
+  camp:     { id: 'camp', name: '哥布林營地', xp: 12, kind: 'building', cost: 115, cd: 2, hp: 340, r: 19, spawn: 'goblin', interval: 4.2, color: '#c9a24d', desc: '建造後每隔幾秒自動產出哥布林，產出不再消耗 DE，建造費是唯一成本。' },
+  meteor:   { id: 'meteor', name: '隕石天災', kind: 'skill', rage: 45, cd: 8, dmg: 110, radius: 72, color: '#ff7a45', desc: '指定地點，0.9 秒後落下隕石，消耗怒氣。' },
 };
 const UNIT_ORDER = ['slime', 'goblin', 'archer', 'spider', 'minotaur', 'hexer', 'troll', 'nest', 'camp', 'meteor'];
 const KIND_NAME = { grunt: '雜兵', elite: '精英', boss: 'Boss', building: '建築', skill: '天災' };
@@ -943,29 +943,29 @@ const LEVELS = [
   {
     id: 0, style: 1, tutorial: true, name: '序章　迷途旅途', survivor: '新人冒險者', time: 120, xps: 2.2, hp: 450, speed: 68, armor: 0, regen: 2.5, dashCd: 28, deMul: 1.5,
     weapons: { knife: 1 }, color: '#d9c9a0', awaken: null, pickupEvery: 14,
-    intro: '被逐出王國的你，在路上撞見冒險者圍攻魔族的小隊。眼前只有一名落單的新人，先學會怎麼把他圍住。',
+    intro: '主動離開王國的你，在路上撞見冒險者正追逐一名女性，眼前只有落單的新人冒險者，你打算出手救她。',
     traits: ['教學關卡', '只能用 2 種怪物', '冒險者攻擊力很弱'],
     obstacles: [{ x: 250, y: 170, r: 30 }, { x: 710, y: 430, r: 34 }, { x: 200, y: 440, r: 26 }],
     reward: ['archer', 'nest'], ground: ['#1b2a22', '#213229'],
-    after: '冒險者倒在營火旁。',
+    after: '新人冒險者被怪物擊倒。',
   },
   {
     id: 1, style: 1, name: '第一章　冒險者營地', survivor: '冒險者', time: 150, xps: 1.2, hp: 250, speed: 84, armor: 0, regen: 0, dashCd: 15,
     weapons: { knife: 1 }, color: '#e8c15d', awaken: null, pickupEvery: 9,
-    intro: '荒廢營地裡的冒險者。只會逃跑和撿東西，但升級後會用飛刀反擊。',
+    intro: '一名冒險者，只會逃跑和撿東西，但升級後會用飛刀反擊。',
     traits: ['初始武器：飛刀', '閃避冷卻 15 秒'],
     obstacles: [{ x: 250, y: 170, r: 34 }, { x: 700, y: 430, r: 40 }, { x: 190, y: 450, r: 28 }, { x: 790, y: 150, r: 30 }, { x: 480, y: 80, r: 22 }],
     reward: ['spider', 'minotaur'], ground: ['#1b2a22', '#213229'],
-    after: '獵人的飛刀掉在地上。你開始明白，只要他們分開，就不再可怕。',
+    after: '冒險者的飛刀掉在地上，你的策略正確，只要冒險者們落單，就不再是威脅。',
   },
   {
     id: 2, style: 2, name: '第一章　聖光與枯骨', survivor: '聖騎士', time: 170, xps: 1.1, hp: 470, speed: 76, armor: 2, regen: 1.2, dashCd: 18,
     weapons: { aura: 1 }, color: '#f2e6b8', awaken: null, pickupEvery: 9,
-    intro: '穿著重甲、緩慢回血的女聖騎士。聖光環會灼燒身邊所有怪物，不要讓雜兵白白送死。',
+    intro: '穿著重甲、緩慢回血的女聖騎士，聖光環會灼燒身旁所有怪物，不要讓雜兵白白送死。',
     traits: ['初始武器：聖光環', '護甲 2，每秒回血', '閃避冷卻 18 秒'],
     obstacles: [{ x: 160, y: 130, r: 30 }, { x: 330, y: 330, r: 26 }, { x: 600, y: 160, r: 32 }, { x: 800, y: 330, r: 28 }, { x: 520, y: 480, r: 34 }, { x: 110, y: 420, r: 24 }, { x: 850, y: 520, r: 26 }, { x: 700, y: 60, r: 22 }],
     reward: ['troll', 'camp'], ground: ['#1f2330', '#262a3a'],
-    after: '重甲的聖騎士倒下了。冒險者之間開始傳說，森林裡有東西在獵殺落單的人。',
+    after: '重甲的聖騎士倒下了，冒險者之間開始傳說，森林裡有東西在獵殺落單的人。',
   },
   {
     id: 3, style: 1, name: '第一章　哨塔巡邏隊', survivor: '巡邏兵＋斥候', time: 210, xps: 1.3, hp: 210, speed: 74, armor: 1, regen: 0, dashCd: 20,
@@ -974,12 +974,12 @@ const LEVELS = [
       { name: '巡邏兵', hp: 210, speed: 74, armor: 1, regen: 0, dashCd: 20, weapons: { knife: 1 }, color: '#e0a35a', x: 200, y: 300, home: { x: 230, y: 300 } },
       { name: '斥候', hp: 130, speed: 86, armor: 0, regen: 0, dashCd: 16, weapons: { knife: 1 }, color: '#8fd4a2', x: 760, y: 300, home: { x: 730, y: 300 } },
     ],
-    hint: '兩名冒險者各自行動，兩人都倒下才算勝利。先把其中一人引開、拖住，再逐個擊破。',
-    intro: '兩名冒險者一前一後巡邏。他們不會互相支援，只要拆開，就是兩場單人戰。',
+    hint: '兩名冒險者各自行動，兩人都倒下才算勝利，嘗試把其中一人引開、拖住，再逐個擊破。',
+    intro: '兩名冒險者一前一後巡邏，他們會互相支援，只要拆散他們，就是兩場單人戰。',
     traits: ['2 名冒險者', '兩人都要擊倒', '各自行動、各自成長'],
     obstacles: [{ x: 480, y: 150, r: 34 }, { x: 480, y: 450, r: 34 }, { x: 330, y: 300, r: 26 }, { x: 630, y: 300, r: 26 }, { x: 140, y: 140, r: 24 }, { x: 820, y: 460, r: 24 }],
     reward: ['hexer'], ground: ['#1b2a22', '#213229'],
-    after: '兩名巡邏兵倒下了。你的怪物第一次在沒有你指揮的時候，自己學會了分頭包抄。',
+    after: '兩名士兵倒下了，你的怪物第一次在你指揮下，成功學會分頭包抄。',
   },
   {
     id: 4, style: 2, name: '第一章　戰爭前夕', survivor: '戰士冒險者＋遊俠冒險者', time: 230, xps: 1.6, hp: 280, speed: 76, armor: 1, regen: 0.8, dashCd: 18,
@@ -988,21 +988,21 @@ const LEVELS = [
       { name: '戰士冒險者', hp: 280, speed: 76, armor: 1, regen: 0.8, dashCd: 18, weapons: { aura: 1 }, wnames: { aura: '旋風斬' }, color: '#d97b66', x: 200, y: 330, home: { x: 230, y: 320 } },
       { name: '遊俠冒險者', hp: 150, speed: 90, armor: 0, regen: 0, dashCd: 14, weapons: { knife: 1 }, wnames: { knife: '連珠箭' }, color: '#9ccf8a', x: 760, y: 270, home: { x: 730, y: 280 } },
     ],
-    hint: '戰士耐打、弓手脆弱。優先拖住弓手，再回頭圍住戰士。',
-    intro: '增援抵達之前的最後一個夜晚。一名戰士冒險者和一名遊俠冒險者互相掩護，他們比巡邏兵更難纏。',
+    hint: '戰士耐打、弓手脆弱，優先解決弓手，再回頭圍住戰士。',
+    intro: '增援抵達之前的最後一個夜晚，一名戰士冒險者和一名遊俠冒險者互相掩護，他們比巡邏兵更難纏。',
     traits: ['戰士冒險者：旋風斬、護甲 1', '遊俠冒險者：連珠箭、速度快', '兩人都要擊倒'],
     obstacles: [{ x: 160, y: 130, r: 30 }, { x: 330, y: 330, r: 26 }, { x: 600, y: 160, r: 32 }, { x: 800, y: 330, r: 28 }, { x: 520, y: 480, r: 34 }, { x: 110, y: 420, r: 24 }, { x: 850, y: 520, r: 26 }, { x: 700, y: 60, r: 22 }],
     reward: ['meteor'], ground: ['#1f2330', '#262a3a'],
-    after: '戰士和弓手都倒下了。遠處傳來號角聲，英雄已經在路上。',
+    after: '戰士和弓手都倒下了，遠處傳來號角聲，英雄已經在增援的路上。',
   },
   {
     id: 5, style: 3, name: '第一章　英雄的蔑視', survivor: '雷之英雄', boss: true, time: 240, xps: 3.6, hp: 800, speed: 80, armor: 1, regen: 0.3, dashCd: 12,
     weapons: { bolt: 2 }, color: '#b9d6ff', awaken: 0.7, awakenHp: 0.5, awakenMul: 1.3, awakenSpd: 1.15, awakenHeal: 0.15, pickupEvery: 9,
-    intro: '五大英雄之一。他看你的眼神，就像看一隻擋路的蟲。落雷能同時打擊多隻怪物；血量過低或時間過七成會「覺醒」。',
+    intro: '五大英雄之一，她看你的眼神，就像看一隻擋路的蟲。落雷能同時打擊多隻怪物；血量過低或時間過七成會「覺醒」。',
     traits: ['BOSS：雷之英雄', '初始武器：落雷 Lv.2', '血量低於 50% 或 70% 時間後覺醒', '閃避冷卻 12 秒'],
     obstacles: [{ x: 300, y: 200, r: 36 }, { x: 660, y: 200, r: 36 }, { x: 300, y: 400, r: 36 }, { x: 660, y: 400, r: 36 }, { x: 480, y: 300, r: 28 }, { x: 90, y: 300, r: 26 }, { x: 870, y: 300, r: 26 }],
     reward: [], ground: ['#241f2c', '#2b2535'],
-    after: '英雄的最後一道雷落在空地上。他到死都沒有正眼看過你的怪物。',
+    after: '英雄的最後一道雷落在空地上，她到最後都沒有正眼看過你。',
   },
 ];
 
@@ -1024,7 +1024,7 @@ class Game {
     // 1～2 名倖存者：this.ss 是全部，this.s 是「目前處理中」的指標（each() 迴圈內會切換，結束後回到 ss[0]）
     this.ss = (L.survivors || [null]).map((d, i) => this.makeSurvivor(d, i));
     this.s = this.ss[0];
-    this.say(this.ss.length > 1 ? '兩名冒險者出現了。把他們拆開，逐一擊破。' : '倖存者出現了，不要讓他活到時間結束。');
+    this.say(this.ss.length > 1 ? '兩名冒險者出現了，把他們拆開，逐一擊破。' : '倖存者出現了，不要讓他活到時間結束。');
   }
   makeSurvivor(d, i) {
     const L = this.L; d = d || {};
@@ -1934,9 +1934,9 @@ const linaUrl = (expr) => ART.portrait[linaPic(expr)] || '';
 const GUARD_FIRST = '「不知道這個人類靠不靠普」';
 const GUARD_CLEARED = ['「隊長真厲害，這就打贏了冒險者」', '「有隊長在，魔族也有一戰之力了」'];
 const LINA_TALK = [
-  { ask: '「今天要補充魔力嗎？」', reply: '「……嗯。力量借給你了，要好好用喔。」' },
-  { ask: '「想不想提升一下能力？」', reply: '「這樣就可以了。去挑你想強化的吧。」' },
-  { ask: '「感覺你有點累，要不要我來幫你恢復？」', reply: '「先睡一下吧。醒來的時候，你會更強。」' },
+  { ask: '「今天要補充魔力嗎？」', reply: '「……嗯，力量借給你了，要好好用喔。」' },
+  { ask: '「想不想提升一下能力？」', reply: '「這樣就可以了，去挑你想強化的吧。」' },
+  { ask: '「感覺你有點累，要不要我來幫你恢復？」', reply: '「先睡一下吧，醒來的時候，你會更強。」' },
 ];
 function sanitize(p) {
   const n = newProfile();
@@ -2120,7 +2120,7 @@ function openSaveModal(mode) {
   saveMode = mode; armed = null;
   $('#m-save-t').textContent = mode === 'save' ? '存檔' : '讀檔';
   renderSaveList();
-  $('#m-save-note').textContent = STORE_OK ? '存檔保存在這個瀏覽器裡。清除網站資料或換裝置後不會保留。' : '此環境無法使用瀏覽器儲存，存檔只在本次開啟期間有效。';
+  $('#m-save-note').textContent = STORE_OK ? '存檔保存在這個瀏覽器裡，清除網站資料或換裝置後不會保留。' : '此環境無法使用瀏覽器儲存，存檔只在本次開啟期間有效。';
   $('#m-save').hidden = false;
 }
 function renderSaveList() {
@@ -2263,7 +2263,7 @@ function openLevel(i) {
   const lo = profile.loadout.length ? profile.loadout.map((id) => UNITS[id].name).join('、') : '（尚未編隊，請到「能力」→「編隊」）';
   $('#lv-body').innerHTML = '<div class="lvinfo"><div class="row"><span class="stars">' + (cl ? '★'.repeat(cl.stars) + '☆'.repeat(3 - cl.stars) : '☆☆☆') + '</span>'
     + '<span class="chip ' + (st === 'next' ? 'gold' : '') + '">' + (cl ? '已通關' : '下一關') + '</span>' + (L.boss ? '<span class="chip hot">BOSS</span>' : '') + '</div>'
-    + (L.id === 0 && !cl ? '<div class="tutbanner"><b>救援＋戰鬥教學關</b>森林裡有一名女性正被冒險者追殺。出擊後會先看一段劇情，接著進入戰鬥教學：學會召喚怪物，打倒追殺她的冒險者。</div>' : '')
+    + (L.id === 0 && !cl ? '<div class="tutbanner"><b>救援＋戰鬥教學關</b>森林裡有一名女性正被冒險者追殺，出擊後會先看一段劇情，接著進入戰鬥教學：學會召喚怪物，打倒追殺她的冒險者。</div>' : '')
     + '<p>' + esc(L.intro) + '</p>'
     + '<dl class="kv"><dt>敵人</dt><dd>' + esc(L.survivor) + '</dd><dt>限時</dt><dd class="num">' + fmtTime(L.time) + '</dd>'
     + '<dt>特徵</dt><dd>' + L.traits.map((t) => '<span class="chip">' + esc(t) + '</span>').join(' ') + '</dd>'
@@ -2290,7 +2290,7 @@ function renderCastle() {
     box.append(b);
   }
   $('#prison-count').textContent = '抓捕 ' + profile.captured.length + ' / ' + PRISON.length;
-  $('#castle-note').textContent = '點擊人物可以對話，頭上有「！」的人有話想說。莉娜好感度 ' + profile.bond + ' / 10。';
+  $('#castle-note').textContent = '點擊人物可以對話，頭上有「！」的人有話想說 | 莉娜好感度 ' + profile.bond + ' / 10。';
 }
 /* ---------- 監獄名冊（只做呈現）---------- */
 function captureFor(levelId) { // 抓捕：同一個 id 只會進名冊一次；重打同一關不會重複
@@ -2602,11 +2602,11 @@ function hud() {
 
 /* ---------- 教學提示（只在序章出現） ---------- */
 const TIPS = [
-  { id: 'summon', dur: 12, text: '先點下方的卡片，再點戰場上離冒險者遠一點的位置召喚怪物。圓圈虛線內是冒險者的安全區。', when: (g) => g.t > 0.4 && g.cnt.total < 2 },
-  { id: 'feed', dur: 11, text: '怪物倒下會讓冒險者升級。別一隻一隻送，先聚集一批再一起上。', when: (g) => g.cnt.total >= 4 },
+  { id: 'summon', dur: 12, text: '先點下方的卡片，再點戰場上離冒險者遠一點的位置召喚怪物，圓圈虛線內是冒險者的安全區。', when: (g) => g.t > 0.4 && g.cnt.total < 2 },
+  { id: 'feed', dur: 11, text: '怪物倒下會讓冒險者升級，別一隻一隻送，先聚集一批再一起上。', when: (g) => g.cnt.total >= 4 },
   { id: 'de', dur: 9, text: '黑暗能量 DE 不夠時，等它慢慢回復再召喚。', when: (g) => g.cnt.total >= 3 && g.de < 14 },
-  { id: 'tech', dur: 11, text: '有科技點數了。按 T 或點「科技樹」，讓怪物變得更強。', when: (g) => g.tp >= 1 && g.cnt.total >= 3 },
-  { id: 'seal', dur: 11, text: '魔力封印（E）：一場只能使用一次。點冒險者，數秒內他無法閃避、回血或放技能，移動與攻擊也變慢。', when: (g) => g.sealUnlocked && g.sealLeft > 0 && g.t >= 25 },
+  { id: 'tech', dur: 11, text: '有科技點數了，按 T 或點「科技樹」，讓怪物變得更強。', when: (g) => g.tp >= 1 && g.cnt.total >= 3 },
+  { id: 'seal', dur: 11, text: '魔力封印（E）：一場只能使用一次，點冒險者，數秒內他無法閃避、回血或放技能，移動與攻擊也變慢。', when: (g) => g.sealUnlocked && g.sealLeft > 0 && g.t >= 25 },
   { id: 'rally', dur: 11, text: '集結令（Q）可以讓所有怪物聚到指定位置，適合先集合再突擊。', when: (g) => g.cnt.total >= 8 && g.rallyCd <= 0 },
 ];
 function tickTips() {
@@ -2651,7 +2651,7 @@ function renderTech() {
     }
     grid.append(col);
   }
-  $('#t-note').textContent = '部分科技需要累積手動召喚的數量才會開放。建築自動產出的怪物不計入。科技面板開啟時戰鬥暫停。' + (hidden ? '還有 ' + hidden + ' 項科技會在之後的關卡開放。' : '');
+  $('#t-note').textContent = '部分科技需要累積手動召喚的數量才會開放，建築自動產出的怪物不計入，科技面板開啟時戰鬥暫停，' + (hidden ? '還有 ' + hidden + ' 項科技會在之後的關卡開放。' : '');
 }
 
 /* ---------- 暫停 / 結算 / 離開 ---------- */
@@ -2694,7 +2694,7 @@ function showResult() {
   if (sndChain) GameAudio.playSe('chain');
   const multi = game.ss.length > 1;
   $('#res-title').textContent = o.win ? (multi ? '冒險者全數被消滅' : '倖存者被消滅了') : (multi ? '冒險者撐過了時間' : '倖存者撐過了時間');
-  $('#res-sub').textContent = o.win ? '「' + L.survivor + '」倒在你的軍團之下。' + '★'.repeat(o.stars) : '「' + L.survivor + '」活到了最後。換個編隊或科技方向再試一次。';
+  $('#res-sub').textContent = o.win ? '「' + L.survivor + '」倒在你的軍團之下。' + '★'.repeat(o.stars) : '「' + L.survivor + '」活到了最後，換個編隊或科技方向再試一次。';
   const stats = [['用時', fmtTime(o.time)], ['手動召喚', o.summons + ' 次'], ['損失怪物', o.lost + ' 隻'], ['造成傷害', o.dmg], [multi ? '最高等級' : '倖存者等級', 'Lv.' + o.lvl]];
   $('#res-stats').innerHTML = stats.map(([k, v]) => '<div class="stat"><small>' + k + '</small><b class="num">' + v + '</b></div>').join('');
   const af = $('#res-after'); af.hidden = !(o.win && L.after); af.textContent = L.after || '';
@@ -2976,7 +2976,7 @@ function quitBattle(id) {
   if (quitArm && quitBtn === id) { clearTimeout(quitArm); quitArm = 0; resetQuitBtns(); doQuit(info); return; }
   clearTimeout(quitArm); resetQuitBtns(); quitBtn = id;
   $('#' + id + ' .qt').textContent = info.met ? '確定撤退？' : '確定放棄？';
-  toast(info.met ? '已達撤退條件：撤退視為打輸 1 次，莉娜與俘虜補點會重置。再按一次確認。' : '未達撤退條件（' + info.text + '）：放棄不重置、不計打輸。再按一次確認。', 3400);
+  toast(info.met ? '已達撤退條件：撤退視為打輸 1 次，莉娜與俘虜補點會重置，再按一次確認。' : '未達撤退條件（' + info.text + '）：放棄不重置、不計打輸，再按一次確認。', 3400);
   quitArm = setTimeout(() => { quitArm = 0; resetQuitBtns(); }, 3400);
 }
 function resetQuitBtns() { $('#b-quit .qt').textContent = '放棄'; $('#p-quit .qt').textContent = '放棄這場戰鬥'; }
@@ -6733,7 +6733,7 @@ function linaYes() { // 領點規則不變：每場勝利一次（首次通關 3
   profile.talkFirst = -1; profile.bond = Math.min(10, profile.bond + up);
   c.stage = 'done'; c.say = linaCur.reply; c.gain = '獲得能力點 +' + n + '　系統：後續對話與劇情將於正式版開放。'; linaCur = null;
   if (profile.cleared[1] && profile.lossCount >= 2 && !profile.prisonOpen) { // 通關第一關後累計打輸兩次，補完點後莉娜主動提議，只觸發一次
-    profile.prisonOpen = true; c.next = { say: '「要不要從俘虜那邊補充能力？」', gain: '系統：已開放俘虜區域。到「監獄」點選已抓捕的俘虜，每名每回合可補充 1 次（冒險者 2 點、五大英雄 3 點）。' };
+    profile.prisonOpen = true; c.next = { say: '「要不要從俘虜那邊補充能力？」', gain: '系統：已開放俘虜區域，到「監獄」點選已抓捕的俘虜，每名每回合可補充 1 次（冒險者 2 點、五大英雄 3 點）。' };
   }
   profile.savedAt = Date.now(); writeSlot('auto', profile);
   renderHub(); renderNpc();
@@ -6801,7 +6801,7 @@ function talentItems() {
   }
   const slv = profile.sealLv || 0, sOpen = !!profile.cleared[SEAL.unlockAfter];
   items.push({ key: 'seal', group: 'skill', icon: '<img class="ico-img" src="UNIT/seal.webp" alt="" draggable="false">', name: '魔力封印', locked: !sOpen, level: sOpen ? 'Lv ' + slv + ' / ' + SEAL.maxLv : '',
-    desc: '封印一名冒險者 ' + sealSec(slv) + ' 秒' + (slv < SEAL.maxLv ? '（下一級 ' + sealSec(slv + 1) + ' 秒）' : '') + '，每場限用 ' + SEAL.uses + ' 次。BOSS 戰時間減半。', action: sealAction });
+    desc: '封印一名冒險者 ' + sealSec(slv) + ' 秒' + (slv < SEAL.maxLv ? '（下一級 ' + sealSec(slv + 1) + ' 秒）' : '') + '，每場限用 ' + SEAL.uses + ' 次，BOSS 戰時間減半。', action: sealAction });
   for (const pk of PERKS) {
     const lv = profile.perk[pk.id] || 0, maxed = lv >= pk.max, cost = maxed ? 0 : pk.cost[lv];
     items.push({ key: pk.id, group: 'perk', icon: '<img class="ico-img" src="UNIT/perk-' + pk.id + '.webp" alt="" draggable="false">', name: pk.name, locked: false, level: 'Lv ' + lv + ' / ' + pk.max, desc: pk.desc + '（每級）',
@@ -6850,11 +6850,11 @@ $('#sm-tab-t').onclick = () => setSmTab('talent');
 
 /* ---------- 能力教學（魔王城，第一次自動出現一次）---------- */
 const ATUT = [
-  { t: '能力點從哪來', b: '能力點有兩個來源：每打完一關，回魔王城找莉娜對話；或在劇情事件裡，選擇從冒險者身上奪取力量。兩者擇一，同一場只能拿其中一種。' },
-  { t: '能力畫面', b: '「能力」畫面分成「隊伍」的編隊，以及「強化」的天賦。按下方按鈕可以直接打開看看。', tab: 'load', open: '打開能力畫面' },
+  { t: '能力點從哪來', b: '能力點有兩個來源：每打完一關，回魔王城找莉娜對話；或在劇情事件裡，選擇從冒險者身上奪取力量，兩者擇一，同一場只能拿其中一種。' },
+  { t: '能力畫面', b: '「能力」畫面分成「隊伍」的編隊，以及「強化」的天賦，按下方按鈕可以直接打開看看。', tab: 'load', open: '打開能力畫面' },
   { t: '編隊', b: '把怪物卡拖進隊伍格決定出戰順序，點格子上的怪物可下陣；點怪物卡可在右側查看能力值、解鎖與強化。', tab: 'load', open: '看編隊頁' },
   { t: '天賦', b: '花能力點在「天賦」解鎖與強化召喚師技能，以及軍團強化。', tab: 'talent', open: '看天賦頁' },
-  { t: '還沒開放的怪物', b: '被鎖住的怪物要先通關對應的關卡才會開放，之後再花能力點解鎖。準備好了，就回大地圖打第一關吧。' },
+  { t: '還沒開放的怪物', b: '被鎖住的怪物要先通關對應的關卡才會開放，之後再花能力點解鎖，準備好了，就回大地圖打第一關吧。' },
 ];
 let atut = null;
 function maybeAbilityTut() { if (profile.linaMet && !profile.abilityTutSeen && !atut) startAtut(); }
